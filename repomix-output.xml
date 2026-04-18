@@ -1,0 +1,1754 @@
+This file is a merged representation of the entire codebase, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of the entire repository's contents.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+.gitignore
+index.html
+package.json
+postcss.config.js
+public/crown.svg
+README.md
+src/App.jsx
+src/components/Footer.jsx
+src/components/Navbar.jsx
+src/components/sections/AboutSection.jsx
+src/components/sections/ContactSection.jsx
+src/components/sections/GallerySection.jsx
+src/components/sections/HeroSection.jsx
+src/components/sections/PlansSection.jsx
+src/components/sections/ServicesSection.jsx
+src/components/sections/StatsSection.jsx
+src/components/sections/TestimonialsSection.jsx
+src/components/SectionWrapper.jsx
+src/context/SiteContext.jsx
+src/emailjs.js
+src/firebase.js
+src/main.jsx
+src/pages/Admin.jsx
+src/pages/Home.jsx
+src/pages/NotFound.jsx
+src/styles/globals.css
+tailwind.config.js
+vite.config.js
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path=".gitignore">
+node_modules
+dist
+.env
+.env.local
+*.log
+.DS_Store
+</file>
+
+<file path="index.html">
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/crown.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="King Barber's — The Best Barber's of the World. Reservas online para las mejores barberías del mundo." />
+    <title>King Barber's — The Best Barber's of the World</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+</file>
+
+<file path="package.json">
+{
+  "name": "king-barbers",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "emailjs-com": "^3.2.0",
+    "firebase": "^10.12.2",
+    "framer-motion": "^11.3.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-hot-toast": "^2.4.1",
+    "react-icons": "^4.12.0",
+    "react-intersection-observer": "^9.13.0",
+    "react-router-dom": "^6.24.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "autoprefixer": "^10.4.19",
+    "postcss": "^8.4.39",
+    "tailwindcss": "^3.4.4",
+    "vite": "^5.3.1"
+  }
+}
+</file>
+
+<file path="postcss.config.js">
+export default {
+  plugins: { tailwindcss: {}, autoprefixer: {} },
+}
+</file>
+
+<file path="public/crown.svg">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <text y=".9em" font-size="90">👑</text>
+</svg>
+</file>
+
+<file path="README.md">
+# 👑 King Barber's — The Best Barber's of the World
+
+Plataforma profesional de reservas para barberías.  
+Stack: React + Vite + Tailwind CSS + Firebase + EmailJS
+
+## 🚀 Inicio rápido
+
+```bash
+npm install
+npm run dev
+```
+
+## ⚙️ Configuración
+
+### Firebase
+Edita `src/firebase.js` y reemplaza los valores de `firebaseConfig`.  
+Habilita **Firestore Database** y **Storage** en tu consola de Firebase.
+
+### EmailJS
+Edita `src/emailjs.js` con tu SERVICE_ID, TEMPLATE_ID y PUBLIC_KEY.
+
+## 🛠️ Scripts
+
+| Comando         | Acción                     |
+|-----------------|----------------------------|
+| `npm run dev`   | Servidor de desarrollo     |
+| `npm run build` | Build de producción        |
+| `npm run preview` | Preview del build        |
+
+## 📂 Estructura
+
+```
+src/
+  components/
+    sections/       → Secciones de la landing
+    Navbar.jsx
+    Footer.jsx
+    SectionWrapper.jsx
+  context/
+    SiteContext.jsx → Estado global + Firebase sync
+  pages/
+    Home.jsx
+    Admin.jsx       → Panel de edición /admin
+    NotFound.jsx
+  firebase.js       → Configuración Firebase
+  emailjs.js        → Configuración EmailJS
+  styles/
+    globals.css
+```
+
+## 🔐 Panel de Administración
+
+Accede en `/admin` para editar todo el contenido del sitio en tiempo real.
+</file>
+
+<file path="src/App.jsx">
+import React from 'react'
+import { Routes, Route } from 'react-router-dom'
+import { Toaster } from 'react-hot-toast'
+import { SiteProvider } from './context/SiteContext'
+import Navbar from './components/Navbar'
+import Footer from './components/Footer'
+import Home from './pages/Home'
+import Admin from './pages/Admin'
+import NotFound from './pages/NotFound'
+
+export default function App() {
+  return (
+    <SiteProvider>
+      <Toaster
+        position="top-right"
+        toastOptions={{
+          style: { background:'#161616', color:'#F5EDD8', border:'1px solid #C9A84C' },
+          success: { iconTheme: { primary:'#C9A84C', secondary:'#0A0A0A' } },
+        }}
+      />
+      <Routes>
+        <Route path="/" element={<><Navbar /><Home /><Footer /></>} />
+        <Route path="/admin" element={<Admin />} />
+        <Route path="*" element={<><Navbar /><NotFound /><Footer /></>} />
+      </Routes>
+    </SiteProvider>
+  )
+}
+</file>
+
+<file path="src/components/Footer.jsx">
+import React from 'react'
+import { FaInstagram, FaFacebook, FaTwitter, FaYoutube, FaTiktok, FaWhatsapp, FaMapMarkerAlt, FaPhone, FaEnvelope } from 'react-icons/fa'
+import { useSite } from '../context/SiteContext'
+
+export default function Footer() {
+  const { siteData } = useSite()
+  const year = new Date().getFullYear()
+
+  const socials = [
+    { icon: FaInstagram, href: siteData.instagram, label:'Instagram' },
+    { icon: FaFacebook,  href: siteData.facebook,  label:'Facebook'  },
+    { icon: FaTwitter,   href: siteData.twitter,   label:'Twitter'   },
+    { icon: FaYoutube,   href: siteData.youtube,   label:'YouTube'   },
+    { icon: FaTiktok,    href: siteData.tiktok,    label:'TikTok'    },
+  ]
+
+  return (
+    <footer className="bg-black-soft border-t border-gold/10 pt-16 pb-8">
+      <div className="max-w-7xl mx-auto px-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+          {/* Brand */}
+          <div className="lg:col-span-1">
+            <div className="flex items-center gap-3 mb-4">
+              <span className="text-3xl">👑</span>
+              <div>
+                <div className="font-display font-bold text-xl text-cream">{siteData.name}</div>
+                <div className="text-[10px] text-gold/60 tracking-[0.2em] uppercase">The Best Barber's</div>
+              </div>
+            </div>
+            <p className="text-cream/50 text-sm leading-relaxed mb-6">{siteData.description}</p>
+            <div className="flex gap-4">
+              {socials.map(s => (
+                <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer"
+                  className="w-9 h-9 border border-gold/20 flex items-center justify-center text-cream/40 hover:text-gold hover:border-gold transition-all rounded-sm">
+                  <s.icon size={14} />
+                </a>
+              ))}
+            </div>
+          </div>
+
+          {/* Links */}
+          <div>
+            <h4 className="font-display text-sm font-semibold text-gold tracking-widest uppercase mb-6">Plataforma</h4>
+            {['Características','Planes & Precios','Integraciones','Actualizaciones','API Docs','Status'].map(l => (
+              <div key={l} className="mb-3">
+                <a href="#" className="text-cream/50 text-sm hover:text-gold transition-colors">{l}</a>
+              </div>
+            ))}
+          </div>
+
+          <div>
+            <h4 className="font-display text-sm font-semibold text-gold tracking-widest uppercase mb-6">Empresa</h4>
+            {['Nosotros','Blog','Casos de éxito','Partners','Trabaja con nosotros','Legal & Privacidad'].map(l => (
+              <div key={l} className="mb-3">
+                <a href="#" className="text-cream/50 text-sm hover:text-gold transition-colors">{l}</a>
+              </div>
+            ))}
+          </div>
+
+          {/* Contact */}
+          <div>
+            <h4 className="font-display text-sm font-semibold text-gold tracking-widest uppercase mb-6">Contacto</h4>
+            <div className="space-y-4">
+              <div className="flex items-start gap-3">
+                <FaMapMarkerAlt className="text-gold mt-1 shrink-0" size={13} />
+                <span className="text-cream/50 text-sm">{siteData.address}</span>
+              </div>
+              <div className="flex items-center gap-3">
+                <FaPhone className="text-gold shrink-0" size={13} />
+                <a href={`tel:${siteData.phone}`} className="text-cream/50 text-sm hover:text-gold transition-colors">{siteData.phone}</a>
+              </div>
+              <div className="flex items-center gap-3">
+                <FaEnvelope className="text-gold shrink-0" size={13} />
+                <a href={`mailto:${siteData.email}`} className="text-cream/50 text-sm hover:text-gold transition-colors">{siteData.email}</a>
+              </div>
+              <a href={`https://wa.me/${siteData.whatsapp}`} target="_blank" rel="noopener noreferrer"
+                className="flex items-center gap-2 mt-4 btn-outline-gold text-xs py-2 px-4 w-fit">
+                <FaWhatsapp size={14} /> WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom */}
+        <div className="border-t border-gold/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+          <p className="text-cream/30 text-xs tracking-widest">
+            © {year} {siteData.name}. All rights reserved. — Buenos Aires, Argentina
+          </p>
+          <div className="flex gap-6">
+            {['Términos','Privacidad','Cookies'].map(t => (
+              <a key={t} href="#" className="text-cream/30 text-xs hover:text-gold transition-colors">{t}</a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </footer>
+  )
+}
+</file>
+
+<file path="src/components/Navbar.jsx">
+import React, { useState, useEffect } from 'react'
+import { Link } from 'react-router-dom'
+import { FaBars, FaTimes } from 'react-icons/fa'
+import { useSite } from '../context/SiteContext'
+
+const NAV_LINKS = [
+  { label:'Inicio',       href:'#hero'       },
+  { label:'Servicios',    href:'#servicios'  },
+  { label:'Planes',       href:'#planes'     },
+  { label:'Nosotros',     href:'#nosotros'   },
+  { label:'Galería',      href:'#galeria'    },
+  { label:'Testimonios',  href:'#testimonios'},
+  { label:'Contacto',     href:'#contacto'   },
+]
+
+export default function Navbar() {
+  const { siteData } = useSite()
+  const [open,       setOpen]       = useState(false)
+  const [scrolled,   setScrolled]   = useState(false)
+  const [activeLink, setActiveLink] = useState('')
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 50)
+    window.addEventListener('scroll', onScroll)
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  const handleNav = (href) => {
+    setActiveLink(href)
+    setOpen(false)
+    const el = document.querySelector(href)
+    if (el) el.scrollIntoView({ behavior:'smooth' })
+  }
+
+  return (
+    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled ? 'bg-black/95 backdrop-blur-md border-b border-gold/10 py-3' : 'bg-transparent py-6'}`}>
+      <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
+        {/* Logo */}
+        <button onClick={() => handleNav('#hero')} className="flex items-center gap-3 group">
+          <span className="text-2xl">👑</span>
+          <div className="leading-tight">
+            <div className="font-display font-bold text-lg text-cream tracking-wide group-hover:text-gold transition-colors">
+              {siteData.name}
+            </div>
+            <div className="text-[10px] text-gold/70 tracking-[0.2em] uppercase">The Best Barber's</div>
+          </div>
+        </button>
+
+        {/* Desktop links */}
+        <ul className="hidden lg:flex items-center gap-8">
+          {NAV_LINKS.map(link => (
+            <li key={link.href}>
+              <button
+                onClick={() => handleNav(link.href)}
+                className={`text-xs font-body font-medium tracking-[0.15em] uppercase transition-colors
+                  ${activeLink === link.href ? 'text-gold' : 'text-cream/70 hover:text-gold'}`}
+              >
+                {link.label}
+              </button>
+            </li>
+          ))}
+        </ul>
+
+        {/* CTA */}
+        <div className="hidden lg:flex items-center gap-4">
+          <Link to="/admin" className="btn-outline-gold text-xs py-2 px-4">
+            Panel Admin
+          </Link>
+          <button onClick={() => handleNav('#contacto')} className="btn-gold text-xs py-2 px-5">
+            Contactar
+          </button>
+        </div>
+
+        {/* Mobile toggle */}
+        <button onClick={() => setOpen(!open)} className="lg:hidden text-cream/70 hover:text-gold transition-colors p-2">
+          {open ? <FaTimes size={20} /> : <FaBars size={20} />}
+        </button>
+      </div>
+
+      {/* Mobile menu */}
+      {open && (
+        <div className="lg:hidden bg-black-soft border-t border-gold/10 px-6 py-6">
+          {NAV_LINKS.map(link => (
+            <button
+              key={link.href}
+              onClick={() => handleNav(link.href)}
+              className="block w-full text-left py-3 text-sm text-cream/70 hover:text-gold border-b border-white/5 tracking-widest uppercase transition-colors"
+            >
+              {link.label}
+            </button>
+          ))}
+          <div className="flex gap-3 mt-6">
+            <Link to="/admin" className="btn-outline-gold text-xs py-2 px-4 flex-1 text-center" onClick={() => setOpen(false)}>Admin</Link>
+            <button onClick={() => handleNav('#contacto')} className="btn-gold text-xs py-2 px-4 flex-1">Contactar</button>
+          </div>
+        </div>
+      )}
+    </nav>
+  )
+}
+</file>
+
+<file path="src/components/sections/AboutSection.jsx">
+import React from 'react'
+import { FaGlobe, FaAward, FaUsers } from 'react-icons/fa'
+import SectionWrapper from '../SectionWrapper'
+import { useSite } from '../../context/SiteContext'
+
+export default function AboutSection() {
+  const { siteData } = useSite()
+
+  return (
+    <SectionWrapper id="nosotros" className="py-28 bg-black overflow-hidden">
+      <div className="max-w-7xl mx-auto px-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          {/* Image */}
+          <div className="relative order-2 lg:order-1">
+            <div className="absolute -inset-4 bg-gradient-to-br from-gold/20 to-transparent blur-2xl" />
+            <div className="relative border border-gold/20 overflow-hidden">
+              <img src={siteData.aboutImage} alt="Nosotros" className="w-full h-[500px] object-cover" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+              {/* Badge */}
+              <div className="absolute bottom-6 left-6 bg-black/80 backdrop-blur-sm border border-gold/30 px-5 py-3">
+                <div className="font-display text-2xl font-black text-gold">Desde 2019</div>
+                <div className="text-cream/60 text-xs tracking-widest uppercase">Buenos Aires</div>
+              </div>
+            </div>
+          </div>
+
+          {/* Content */}
+          <div className="order-1 lg:order-2">
+            <span className="text-gold text-xs tracking-[0.4em] uppercase font-body font-medium">Nuestra historia</span>
+            <h2 className="font-display text-4xl md:text-5xl font-bold text-cream mt-3 mb-6">
+              Nacidos en Buenos Aires,<br />
+              <span className="gold-gradient">crecemos en el mundo</span>
+            </h2>
+            <div className="w-16 h-px bg-gold mb-8" />
+            <p className="text-cream/60 leading-relaxed mb-8 text-lg">{siteData.aboutText}</p>
+
+            <div className="grid grid-cols-3 gap-6 mb-10">
+              {[
+                { icon: FaGlobe,  label:'Presencia global'    },
+                { icon: FaAward,  label:'Calidad certificada' },
+                { icon: FaUsers,  label:'Equipo dedicado'     },
+              ].map(item => (
+                <div key={item.label} className="text-center p-4 border border-white/5 bg-black-card">
+                  <item.icon className="text-gold mx-auto mb-2" size={20} />
+                  <div className="text-cream/50 text-xs">{item.label}</div>
+                </div>
+              ))}
+            </div>
+
+            <button
+              onClick={() => document.querySelector('#contacto')?.scrollIntoView({ behavior:'smooth' })}
+              className="btn-gold">
+              Trabajar con nosotros
+            </button>
+          </div>
+        </div>
+      </div>
+    </SectionWrapper>
+  )
+}
+</file>
+
+<file path="src/components/sections/ContactSection.jsx">
+import React, { useState, useRef } from 'react'
+import emailjs from 'emailjs-com'
+import toast from 'react-hot-toast'
+import { FaWhatsapp, FaInstagram, FaEnvelope, FaPhone, FaMapMarkerAlt, FaSpinner } from 'react-icons/fa'
+import SectionWrapper from '../SectionWrapper'
+import { useSite } from '../../context/SiteContext'
+import { EMAILJS_CONFIG } from '../../emailjs'
+
+const PHONE_PREFIXES = [
+  { code:'+54',  country:'🇦🇷 Argentina'   },
+  { code:'+1',   country:'🇺🇸 Estados Unidos'},
+  { code:'+52',  country:'🇲🇽 México'       },
+  { code:'+34',  country:'🇪🇸 España'        },
+  { code:'+55',  country:'🇧🇷 Brasil'        },
+  { code:'+57',  country:'🇨🇴 Colombia'      },
+  { code:'+56',  country:'🇨🇱 Chile'         },
+  { code:'+51',  country:'🇵🇪 Perú'          },
+  { code:'+598', country:'🇺🇾 Uruguay'       },
+  { code:'+591', country:'🇧🇴 Bolivia'       },
+  { code:'+44',  country:'🇬🇧 Reino Unido'   },
+  { code:'+39',  country:'🇮🇹 Italia'        },
+  { code:'+33',  country:'🇫🇷 Francia'       },
+  { code:'+49',  country:'🇩🇪 Alemania'      },
+  { code:'+971', country:'🇦🇪 Emiratos Árabes'},
+]
+
+export default function ContactSection() {
+  const { siteData } = useSite()
+  const formRef = useRef(null)
+  const [sending, setSending] = useState(false)
+  const [form, setForm] = useState({
+    from_name:  '', from_email: '', prefix: '+54',
+    phone_num:  '', barbershop: '', message:    '',
+  })
+  const [errors, setErrors] = useState({})
+
+  const handleChange = e => {
+    const { name, value } = e.target
+    setForm(p => ({ ...p, [name]: value }))
+    if (errors[name]) setErrors(p => ({ ...p, [name]: '' }))
+  }
+
+  const validate = () => {
+    const e = {}
+    if (!form.from_name.trim())  e.from_name  = 'El nombre es requerido'
+    if (!form.from_email.trim()) e.from_email = 'El email es requerido'
+    else if (!form.from_email.includes('@')) e.from_email = 'Email inválido'
+    if (!form.phone_num.trim())  e.phone_num  = 'El teléfono es obligatorio'
+    if (!form.message.trim())    e.message    = 'El mensaje es requerido'
+    setErrors(e)
+    return Object.keys(e).length === 0
+  }
+
+  const handleSubmit = async e => {
+    e.preventDefault()
+    if (!validate()) return
+
+    setSending(true)
+    const payload = {
+      ...form,
+      phone:    `${form.prefix} ${form.phone_num}`,
+      reply_to: form.from_email,
+    }
+
+    try {
+      await emailjs.send(
+        EMAILJS_CONFIG.SERVICE_ID,
+        EMAILJS_CONFIG.TEMPLATE_ID,
+        payload,
+        EMAILJS_CONFIG.PUBLIC_KEY,
+      )
+      toast.success('¡Consulta enviada! Te contactaremos pronto.')
+      setForm({ from_name:'', from_email:'', prefix:'+54', phone_num:'', barbershop:'', message:'' })
+    } catch (err) {
+      console.error(err)
+      toast.error('Error al enviar. Intenta por WhatsApp.')
+    } finally {
+      setSending(false)
+    }
+  }
+
+  const Field = ({ label, name, type='text', required, placeholder, children }) => (
+    <div>
+      <label className="block text-xs tracking-[0.2em] uppercase text-cream/50 mb-2">
+        {label} {required && <span className="text-gold">*</span>}
+      </label>
+      {children || (
+        <input type={type} name={name} value={form[name]} onChange={handleChange}
+          placeholder={placeholder}
+          className="w-full px-4 py-3 text-sm"
+        />
+      )}
+      {errors[name] && <p className="text-red-400 text-xs mt-1">{errors[name]}</p>}
+    </div>
+  )
+
+  return (
+    <SectionWrapper id="contacto" className="py-28 bg-black-soft">
+      <div className="max-w-7xl mx-auto px-6">
+        <div className="text-center mb-16">
+          <span className="text-gold text-xs tracking-[0.4em] uppercase font-body font-medium">Contacto</span>
+          <h2 className="font-display text-4xl md:text-5xl font-bold text-cream mt-3 mb-4">
+            ¿Listo para crecer?
+          </h2>
+          <div className="section-divider" />
+          <p className="text-cream/50 max-w-lg mx-auto">
+            Cuéntanos sobre tu barbería y te mostraremos cómo King Barber's puede transformar tu negocio.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 max-w-6xl mx-auto">
+          {/* Info */}
+          <div className="lg:col-span-2 space-y-8">
+            <div>
+              <h3 className="font-display text-2xl font-bold text-cream mb-6">Información de contacto</h3>
+              <div className="space-y-5">
+                {[
+                  { icon: FaMapMarkerAlt, text: siteData.address },
+                  { icon: FaPhone,        text: siteData.phone,   href: `tel:${siteData.phone}`        },
+                  { icon: FaEnvelope,     text: siteData.email,   href: `mailto:${siteData.email}`     },
+                ].map((item, i) => (
+                  <div key={i} className="flex items-start gap-4">
+                    <div className="w-9 h-9 bg-gold/10 flex items-center justify-center shrink-0">
+                      <item.icon className="text-gold" size={13} />
+                    </div>
+                    {item.href
+                      ? <a href={item.href} className="text-cream/60 text-sm hover:text-gold transition-colors leading-relaxed">{item.text}</a>
+                      : <span className="text-cream/60 text-sm leading-relaxed">{item.text}</span>
+                    }
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Social quick links */}
+            <div>
+              <h4 className="text-xs tracking-[0.3em] uppercase text-gold/60 mb-4">Redes sociales</h4>
+              <div className="flex gap-4">
+                <a href={siteData.whatsapp ? `https://wa.me/${siteData.whatsapp}` : '#'}
+                  target="_blank" rel="noopener noreferrer"
+                  className="flex items-center gap-2 text-cream/50 hover:text-gold text-sm transition-colors">
+                  <FaWhatsapp size={16} /> WhatsApp
+                </a>
+                <a href={siteData.instagram} target="_blank" rel="noopener noreferrer"
+                  className="flex items-center gap-2 text-cream/50 hover:text-gold text-sm transition-colors">
+                  <FaInstagram size={16} /> Instagram
+                </a>
+              </div>
+            </div>
+
+            {/* Map placeholder */}
+            <div className="border border-gold/10 overflow-hidden">
+              <iframe
+                title="King Barbers Location"
+                width="100%" height="200"
+                style={{ border:0, filter:'grayscale(1) invert(0.85) brightness(0.6)' }}
+                loading="lazy"
+                src="https://www.google.com/maps/embed/v1/place?q=Av.+Corrientes+1234+Buenos+Aires&key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU3ao0"
+              />
+            </div>
+          </div>
+
+          {/* Form */}
+          <form ref={formRef} onSubmit={handleSubmit} noValidate className="lg:col-span-3 bg-black-card border border-white/5 p-8 space-y-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <Field label="Nombre completo" name="from_name" required placeholder="Juan García" />
+              <Field label="Email" name="from_email" type="email" required placeholder="juan@barberia.com" />
+            </div>
+
+            {/* Phone with prefix */}
+            <div>
+              <label className="block text-xs tracking-[0.2em] uppercase text-cream/50 mb-2">
+                Teléfono <span className="text-gold">*</span>
+              </label>
+              <div className="flex gap-2">
+                <select name="prefix" value={form.prefix} onChange={handleChange}
+                  className="w-44 px-3 py-3 text-sm shrink-0">
+                  {PHONE_PREFIXES.map(p => (
+                    <option key={p.code} value={p.code}>{p.country} ({p.code})</option>
+                  ))}
+                </select>
+                <div className="flex-1">
+                  <input type="tel" name="phone_num" value={form.phone_num} onChange={handleChange}
+                    placeholder="11 4567-8900" className="w-full px-4 py-3 text-sm" />
+                </div>
+              </div>
+              {errors.phone_num && <p className="text-red-400 text-xs mt-1">{errors.phone_num}</p>}
+            </div>
+
+            <Field label="Nombre de tu barbería" name="barbershop" placeholder="The Crown Barbershop (opcional)" />
+
+            <div>
+              <label className="block text-xs tracking-[0.2em] uppercase text-cream/50 mb-2">
+                Mensaje <span className="text-gold">*</span>
+              </label>
+              <textarea name="message" value={form.message} onChange={handleChange}
+                rows={5} placeholder="Cuéntanos sobre tu barbería y lo que necesitas..."
+                className="w-full px-4 py-3 text-sm resize-none" />
+              {errors.message && <p className="text-red-400 text-xs mt-1">{errors.message}</p>}
+            </div>
+
+            <button type="submit" disabled={sending}
+              className="btn-gold w-full flex items-center justify-center gap-3 disabled:opacity-50 disabled:cursor-not-allowed">
+              {sending
+                ? <><FaSpinner className="animate-spin" size={14} /> Enviando...</>
+                : 'Enviar consulta'}
+            </button>
+
+            <p className="text-cream/30 text-xs text-center">
+              Al enviar este formulario aceptás nuestra política de privacidad.
+            </p>
+          </form>
+        </div>
+      </div>
+    </SectionWrapper>
+  )
+}
+</file>
+
+<file path="src/components/sections/GallerySection.jsx">
+import React, { useState } from 'react'
+import { FaTimes, FaChevronLeft, FaChevronRight } from 'react-icons/fa'
+import SectionWrapper from '../SectionWrapper'
+import { useSite } from '../../context/SiteContext'
+
+export default function GallerySection() {
+  const { siteData } = useSite()
+  const [selected, setSelected] = useState(null)
+
+  const next = () => setSelected(i => (i + 1) % siteData.gallery.length)
+  const prev = () => setSelected(i => (i - 1 + siteData.gallery.length) % siteData.gallery.length)
+
+  return (
+    <SectionWrapper id="galeria" className="py-28 bg-black-soft">
+      <div className="max-w-7xl mx-auto px-6">
+        <div className="text-center mb-16">
+          <span className="text-gold text-xs tracking-[0.4em] uppercase font-body font-medium">Galería</span>
+          <h2 className="font-display text-4xl md:text-5xl font-bold text-cream mt-3 mb-4">
+            El arte detrás del filo
+          </h2>
+          <div className="section-divider" />
+        </div>
+
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+          {siteData.gallery.map((img, i) => (
+            <div key={i}
+              className="relative overflow-hidden cursor-pointer group aspect-square"
+              onClick={() => setSelected(i)}>
+              <img src={img} alt={`Gallery ${i+1}`}
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+              <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                <div className="w-10 h-10 border border-gold flex items-center justify-center text-gold text-lg">+</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Lightbox */}
+      {selected !== null && (
+        <div className="fixed inset-0 z-50 bg-black/95 flex items-center justify-center p-4" onClick={() => setSelected(null)}>
+          <button onClick={e => { e.stopPropagation(); setSelected(null) }}
+            className="absolute top-6 right-6 text-cream/50 hover:text-gold transition-colors">
+            <FaTimes size={24} />
+          </button>
+          <button onClick={e => { e.stopPropagation(); prev() }}
+            className="absolute left-6 text-cream/50 hover:text-gold transition-colors">
+            <FaChevronLeft size={28} />
+          </button>
+          <img src={siteData.gallery[selected]} alt="Gallery"
+            className="max-h-[85vh] max-w-[90vw] object-contain border border-gold/20"
+            onClick={e => e.stopPropagation()} />
+          <button onClick={e => { e.stopPropagation(); next() }}
+            className="absolute right-6 text-cream/50 hover:text-gold transition-colors">
+            <FaChevronRight size={28} />
+          </button>
+          <div className="absolute bottom-6 text-cream/30 text-sm">{selected+1} / {siteData.gallery.length}</div>
+        </div>
+      )}
+    </SectionWrapper>
+  )
+}
+</file>
+
+<file path="src/components/sections/HeroSection.jsx">
+import React, { useEffect, useState } from 'react'
+import { FaArrowDown, FaPlay, FaWhatsapp } from 'react-icons/fa'
+import { useSite } from '../../context/SiteContext'
+
+export default function HeroSection() {
+  const { siteData } = useSite()
+  const [loaded, setLoaded] = useState(false)
+  const [slide,  setSlide]  = useState(0)
+
+  const slides = [siteData.heroImage, siteData.heroImage2]
+
+  useEffect(() => {
+    setLoaded(true)
+    const t = setInterval(() => setSlide(p => (p + 1) % slides.length), 6000)
+    return () => clearInterval(t)
+  }, [slides.length])
+
+  const scrollNext = () => {
+    document.querySelector('#stats')?.scrollIntoView({ behavior:'smooth' })
+  }
+
+  return (
+    <div id="hero" className="relative h-screen min-h-[700px] overflow-hidden">
+      {/* Background slides */}
+      {slides.map((src, i) => (
+        <div key={i}
+          className={`absolute inset-0 transition-opacity duration-2000 ${slide === i ? 'opacity-100' : 'opacity-0'}`}
+          style={{
+            backgroundImage: `url(${src})`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+            filter: 'brightness(0.35)',
+            transform: slide === i ? 'scale(1.03)' : 'scale(1)',
+            transition: 'opacity 2s ease, transform 8s ease',
+          }}
+        />
+      ))}
+
+      {/* Gradient overlay */}
+      <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-black/80" />
+      <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-transparent to-transparent" />
+
+      {/* Decorative lines */}
+      <div className="absolute top-0 left-1/3 w-px h-full bg-gold/5" />
+      <div className="absolute top-0 left-2/3 w-px h-full bg-gold/5" />
+
+      {/* Content */}
+      <div className={`relative z-10 h-full flex flex-col justify-center px-6 max-w-7xl mx-auto
+        transition-all duration-1000 ${loaded ? 'opacity-100' : 'opacity-0'}`}>
+        
+        <div className="max-w-3xl">
+          {/* Badge */}
+          <div className="inline-flex items-center gap-2 border border-gold/30 px-4 py-2 mb-8 bg-gold/5 backdrop-blur-sm">
+            <span className="text-gold text-xs tracking-[0.3em] uppercase font-body font-medium">
+              La Plataforma #1 para Barberías
+            </span>
+            <div className="w-1.5 h-1.5 rounded-full bg-gold animate-pulse" />
+          </div>
+
+          {/* Title */}
+          <h1 className="font-display text-5xl md:text-7xl lg:text-8xl font-black text-cream leading-[0.95] mb-6"
+            style={{ animationDelay:'0.2s', animation: loaded ? 'fadeUp 0.8s 0.2s forwards' : 'none', opacity: loaded ? 1 : 0 }}>
+            {siteData.name}
+          </h1>
+
+          <div className="section-divider !mx-0 !mb-6 w-24 h-px bg-gradient-to-r from-gold to-transparent" />
+
+          <p className="font-accent italic text-2xl md:text-3xl text-gold/80 mb-4">
+            "{siteData.tagline}"
+          </p>
+
+          <p className="font-body text-cream/60 text-lg max-w-xl leading-relaxed mb-10">
+            {siteData.description}
+          </p>
+
+          {/* CTAs */}
+          <div className="flex flex-wrap gap-4">
+            <button
+              onClick={() => document.querySelector('#contacto')?.scrollIntoView({ behavior:'smooth' })}
+              className="btn-gold flex items-center gap-2">
+              Solicitar Demo
+            </button>
+            <a href={`https://wa.me/${siteData.whatsapp}`} target="_blank" rel="noopener noreferrer"
+              className="btn-outline-gold flex items-center gap-2">
+              <FaWhatsapp size={14} /> WhatsApp
+            </a>
+            <button
+              onClick={() => document.querySelector('#planes')?.scrollIntoView({ behavior:'smooth' })}
+              className="flex items-center gap-2 text-cream/50 hover:text-gold transition-colors text-sm tracking-widest uppercase">
+              <FaPlay size={10} /> Ver planes
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Scroll indicator */}
+      <button onClick={scrollNext}
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-cream/30 hover:text-gold transition-colors animate-bounce">
+        <span className="text-[10px] tracking-[0.3em] uppercase">Scroll</span>
+        <FaArrowDown size={12} />
+      </button>
+
+      {/* Slide dots */}
+      <div className="absolute bottom-8 right-8 flex gap-2">
+        {slides.map((_, i) => (
+          <button key={i} onClick={() => setSlide(i)}
+            className={`w-6 h-0.5 transition-all ${slide === i ? 'bg-gold' : 'bg-white/20'}`} />
+        ))}
+      </div>
+    </div>
+  )
+}
+</file>
+
+<file path="src/components/sections/PlansSection.jsx">
+import React from 'react'
+import { FaCheck } from 'react-icons/fa'
+import SectionWrapper from '../SectionWrapper'
+import { useSite } from '../../context/SiteContext'
+
+export default function PlansSection() {
+  const { siteData } = useSite()
+
+  return (
+    <SectionWrapper id="planes" className="py-28 bg-black-soft">
+      <div className="max-w-7xl mx-auto px-6">
+        <div className="text-center mb-20">
+          <span className="text-gold text-xs tracking-[0.4em] uppercase font-body font-medium">Planes & Precios</span>
+          <h2 className="font-display text-4xl md:text-5xl font-bold text-cream mt-3 mb-4">
+            Elige el plan ideal para tu negocio
+          </h2>
+          <div className="section-divider" />
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+          {siteData.plans.map(plan => (
+            <div key={plan.id}
+              className={`relative p-8 border transition-all duration-300
+                ${plan.highlight
+                  ? 'bg-gold/5 border-gold shadow-[0_0_60px_rgba(201,168,76,0.15)] scale-105'
+                  : 'bg-black-card border-white/5 hover:border-gold/30'}`}>
+              
+              {plan.highlight && (
+                <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-gold text-black text-[10px] tracking-[0.2em] uppercase font-bold px-4 py-1.5">
+                  Más Popular
+                </div>
+              )}
+
+              <div className="mb-6">
+                <h3 className="font-display text-xl font-bold text-cream mb-1">{plan.name}</h3>
+                <p className="text-cream/40 text-sm">{plan.desc}</p>
+              </div>
+
+              <div className="flex items-end gap-1 mb-8">
+                <span className={`font-display text-5xl font-black ${plan.highlight ? 'text-gold' : 'text-cream'}`}>
+                  {plan.price}
+                </span>
+                <span className="text-cream/40 text-sm mb-2">{plan.period}</span>
+              </div>
+
+              <ul className="space-y-3 mb-8">
+                {plan.features.map((f, i) => (
+                  <li key={i} className="flex items-center gap-3 text-sm text-cream/70">
+                    <FaCheck className="text-gold shrink-0" size={11} />
+                    {f}
+                  </li>
+                ))}
+              </ul>
+
+              <button
+                onClick={() => document.querySelector('#contacto')?.scrollIntoView({ behavior:'smooth' })}
+                className={`w-full py-3 text-xs tracking-widest uppercase font-semibold transition-all
+                  ${plan.highlight ? 'btn-gold' : 'btn-outline-gold'}`}>
+                Empezar ahora
+              </button>
+            </div>
+          ))}
+        </div>
+      </div>
+    </SectionWrapper>
+  )
+}
+</file>
+
+<file path="src/components/sections/ServicesSection.jsx">
+import React from 'react'
+import {
+  FaClock,
+  FaStore,
+  FaBell,
+  FaCreditCard,
+  FaCut,
+  FaChartBar,
+  FaCalendarAlt,
+  FaUsers,
+  FaMobileAlt,
+  FaStar,
+  FaLock,
+  FaChartLine,
+} from 'react-icons/fa'
+import SectionWrapper from '../SectionWrapper'
+import { useSite } from '../../context/SiteContext'
+
+const ICON_MAP = {
+  FaClock,
+  FaStore,
+  FaBell,
+  FaCreditCard,
+  FaCut,
+  FaChartBar,
+  FaCalendarAlt,
+  FaUsers,
+  FaMobileAlt,
+  FaStar,
+  FaLock,
+  FaChartLine,
+  // Alias para compatibilidad si siteData tiene 'FaScissors' hardcodeado
+  FaScissors: FaCut,
+}
+
+export default function ServicesSection() {
+  const { siteData } = useSite()
+
+  return (
+    <SectionWrapper id="servicios" className="py-28 bg-black">
+      <div className="max-w-7xl mx-auto px-6">
+
+        <div className="text-center mb-20">
+          <span className="text-gold text-xs tracking-[0.4em] uppercase font-body font-medium">
+            Lo que ofrecemos
+          </span>
+          <h2 className="font-display text-4xl md:text-5xl font-bold text-cream mt-3 mb-4">
+            Todo lo que tu barbería necesita
+          </h2>
+          <div className="section-divider" />
+          <p className="text-cream/50 max-w-xl mx-auto leading-relaxed">
+            Una plataforma completa diseñada por expertos en el negocio de las barberías.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {siteData.services.map((service, i) => {
+            const Icon = ICON_MAP[service.icon] || FaCut
+            return (
+              <div
+                key={service.id}
+                className="card-hover bg-black-card border border-white/5 p-8 group cursor-default"
+                style={{ animationDelay: `${i * 0.1}s` }}
+              >
+                <div className="w-12 h-12 bg-gold/10 flex items-center justify-center mb-6 group-hover:bg-gold/20 transition-colors">
+                  <Icon className="text-gold" size={20} />
+                </div>
+                <h3 className="font-display text-lg font-semibold text-cream mb-3 group-hover:text-gold transition-colors">
+                  {service.title}
+                </h3>
+                <p className="text-cream/50 text-sm leading-relaxed">
+                  {service.desc}
+                </p>
+              </div>
+            )
+          })}
+        </div>
+
+      </div>
+    </SectionWrapper>
+  )
+}
+</file>
+
+<file path="src/components/sections/StatsSection.jsx">
+import React from 'react'
+import SectionWrapper from '../SectionWrapper'
+import { useSite } from '../../context/SiteContext'
+
+export default function StatsSection() {
+  const { siteData } = useSite()
+
+  return (
+    <SectionWrapper id="stats" className="bg-black-soft border-y border-gold/10 py-16">
+      <div className="max-w-7xl mx-auto px-6">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+          {siteData.stats.map((stat, i) => (
+            <div key={i} className="text-center">
+              <div className="font-display text-4xl md:text-5xl font-black gold-gradient mb-2">
+                {stat.value}
+              </div>
+              <div className="text-cream/40 text-xs tracking-[0.2em] uppercase font-body">{stat.label}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </SectionWrapper>
+  )
+}
+</file>
+
+<file path="src/components/sections/TestimonialsSection.jsx">
+import React, { useState, useEffect } from 'react'
+import { FaQuoteLeft, FaStar } from 'react-icons/fa'
+import SectionWrapper from '../SectionWrapper'
+import { useSite } from '../../context/SiteContext'
+
+export default function TestimonialsSection() {
+  const { siteData } = useSite()
+  const [active, setActive] = useState(0)
+
+  useEffect(() => {
+    const t = setInterval(() => setActive(p => (p + 1) % siteData.testimonials.length), 5000)
+    return () => clearInterval(t)
+  }, [siteData.testimonials.length])
+
+  return (
+    <SectionWrapper id="testimonios" className="py-28 bg-black">
+      <div className="max-w-7xl mx-auto px-6">
+        <div className="text-center mb-16">
+          <span className="text-gold text-xs tracking-[0.4em] uppercase font-body font-medium">Testimonios</span>
+          <h2 className="font-display text-4xl md:text-5xl font-bold text-cream mt-3 mb-4">
+            Lo que dicen nuestros clientes
+          </h2>
+          <div className="section-divider" />
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+          {siteData.testimonials.map((t, i) => (
+            <div key={t.id}
+              onClick={() => setActive(i)}
+              className={`p-8 border transition-all duration-300 cursor-pointer
+                ${active === i ? 'bg-gold/5 border-gold/40 shadow-[0_0_40px_rgba(201,168,76,0.1)]' : 'bg-black-card border-white/5 hover:border-gold/20'}`}>
+              <div className="flex gap-1 mb-4">
+                {[...Array(5)].map((_, j) => <FaStar key={j} className="text-gold" size={12} />)}
+              </div>
+              <FaQuoteLeft className="text-gold/20 mb-4" size={28} />
+              <p className="text-cream/70 text-sm leading-relaxed mb-6 italic">"{t.text}"</p>
+              <div className="flex items-center gap-3">
+                <img src={t.avatar} alt={t.name} className="w-11 h-11 rounded-full object-cover border border-gold/30" />
+                <div>
+                  <div className="text-cream font-semibold text-sm">{t.name}</div>
+                  <div className="text-cream/40 text-xs">{t.role}</div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Dots */}
+        <div className="flex justify-center gap-2 mt-8">
+          {siteData.testimonials.map((_, i) => (
+            <button key={i} onClick={() => setActive(i)}
+              className={`transition-all ${active === i ? 'w-8 h-1.5 bg-gold' : 'w-1.5 h-1.5 rounded-full bg-white/20'}`} />
+          ))}
+        </div>
+      </div>
+    </SectionWrapper>
+  )
+}
+</file>
+
+<file path="src/components/SectionWrapper.jsx">
+import React from 'react'
+import { useInView } from 'react-intersection-observer'
+
+export default function SectionWrapper({ id, className = '', children }) {
+  const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.1 })
+
+  return (
+    <section
+      id={id}
+      ref={ref}
+      className={`transition-all duration-700 ${inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'} ${className}`}
+    >
+      {children}
+    </section>
+  )
+}
+</file>
+
+<file path="src/context/SiteContext.jsx">
+import React, { createContext, useContext, useState, useEffect } from 'react'
+import { doc, getDoc, setDoc } from 'firebase/firestore'
+import { db } from '../firebase'
+
+const SiteContext = createContext(null)
+
+const DEFAULT_SITE = {
+  name:        "King Barber's",
+  tagline:     "The Best Barber's of the World",
+  description: "Conectamos a los mejores barberos del mundo con sus clientes. Plataforma de reservas online para barberías de élite.",
+  address:     "Av. Corrientes 1234, piso 3, C1043 Buenos Aires, Argentina",
+  phone:       "+54 11 4567-8900",
+  whatsapp:    "+5491145678900",
+  email:       "info@kingbarbers.com",
+  instagram:   "https://instagram.com/kingbarbers",
+  facebook:    "https://facebook.com/kingbarbers",
+  twitter:     "https://twitter.com/kingbarbers",
+  youtube:     "https://youtube.com/@kingbarbers",
+  tiktok:      "https://tiktok.com/@kingbarbers",
+  heroImage:   "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=1400&q=80",
+  heroImage2:  "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1400&q=80",
+  aboutImage:  "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=800&q=80",
+  aboutText:   "Desde Buenos Aires para el mundo. King Barber's nació con la misión de digitalizar y elevar la experiencia de las barberías de alto nivel. Creemos que un buen corte es un arte, y que cada barbería merece la mejor tecnología para conectar con sus clientes.",
+  stats: [
+    { label: "Barberías registradas",  value: "1,200+" },
+    { label: "Países",                 value: "48"     },
+    { label: "Reservas mensuales",     value: "85,000+" },
+    { label: "Clientes satisfechos",   value: "99%"    },
+  ],
+  services: [
+    { id:1, title:"Reservas Online 24/7",     desc:"Tus clientes reservan a cualquier hora desde cualquier dispositivo.",            icon:"FaClock"  },
+    { id:2, title:"Gestión Multi-sede",        desc:"Administra todas tus sucursales desde un solo panel intuitivo.",                icon:"FaStore"  },
+    { id:3, title:"Recordatorios Automáticos", desc:"SMS y emails automáticos para reducir los no-shows hasta un 70%.",             icon:"FaBell"   },
+    { id:4, title:"Pagos Integrados",          desc:"Cobra online con tarjeta, transferencia o efectivo. Todo en un lugar.",         icon:"FaCreditCard" },
+    { id:5, title:"Catálogo de Servicios",     desc:"Publica tus cortes, precios y barberos con fotos profesionales.",              icon:"FaScissors" },
+    { id:6, title:"Reportes & Analytics",      desc:"Conoce tus mejores horas, servicios y barberos con dashboards en tiempo real.",icon:"FaChartBar" },
+  ],
+  plans: [
+    {
+      id:1, name:"Starter", price:"$29", period:"/mes",
+      desc:"Ideal para barberías independientes que empiezan.",
+      features:["1 sede","3 barberos","Reservas ilimitadas","App para clientes","Soporte email"],
+      highlight: false,
+    },
+    {
+      id:2, name:"Pro", price:"$79", period:"/mes",
+      desc:"Para barberías en crecimiento con múltiples barberos.",
+      features:["3 sedes","10 barberos","Pagos online","Reportes avanzados","Recordatorios SMS","Soporte prioritario"],
+      highlight: true,
+    },
+    {
+      id:3, name:"Enterprise", price:"A medida", period:"",
+      desc:"Para cadenas y franquicias con necesidades especiales.",
+      features:["Sedes ilimitadas","Barberos ilimitados","API personalizada","Manager dedicado","SLA garantizado","White-label"],
+      highlight: false,
+    },
+  ],
+  testimonials: [
+    { id:1, name:"Carlos Mendez",    role:"Dueño, The Crown Barbershop — Madrid",      text:"Desde que usamos King Barber's nuestras reservas aumentaron un 180%. La plataforma es increíblemente fácil de usar.",        avatar:"https://i.pravatar.cc/100?img=11" },
+    { id:2, name:"Ahmed Al-Rashid",  role:"Director, Luxury Cuts — Dubai",             text:"Manejamos 6 sedes desde un solo panel. Los clientes adoran poder reservar a las 2 de la madrugada.",                          avatar:"https://i.pravatar.cc/100?img=12" },
+    { id:3, name:"Marco Pellegrini", role:"Fundador, Barbiere Italiano — Milan",       text:"Los recordatorios automáticos redujeron nuestros no-shows a casi cero. El ROI fue inmediato desde el primer mes.",             avatar:"https://i.pravatar.cc/100?img=13" },
+    { id:4, name:"James Morrison",   role:"CEO, Premium Grooming Co. — London",        text:"La integración de pagos es perfecta. Nuestros barberos cobran más y los clientes quedan más satisfechos.",                   avatar:"https://i.pravatar.cc/100?img=15" },
+  ],
+  gallery: [
+    "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&q=80",
+    "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&q=80",
+    "https://images.unsplash.com/photo-1634302086740-a0b2d5af18a4?w=600&q=80",
+    "https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=600&q=80",
+    "https://images.unsplash.com/photo-1493256338651-d82f7acb2b38?w=600&q=80",
+    "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&q=80",
+  ],
+}
+
+export function SiteProvider({ children }) {
+  const [siteData, setSiteData] = useState(DEFAULT_SITE)
+  const [loading,  setLoading]  = useState(true)
+
+  useEffect(() => {
+    const fetchSite = async () => {
+      try {
+        const ref  = doc(db, 'siteConfig', 'main')
+        const snap = await getDoc(ref)
+        if (snap.exists()) {
+          setSiteData(prev => ({ ...prev, ...snap.data() }))
+        } else {
+          await setDoc(ref, DEFAULT_SITE)
+        }
+      } catch (e) {
+        console.warn('Firebase no configurado aún — usando datos demo.', e.message)
+      } finally {
+        setLoading(false)
+      }
+    }
+    fetchSite()
+  }, [])
+
+  const updateSiteData = async (updates) => {
+    setSiteData(prev => ({ ...prev, ...updates }))
+    try {
+      const ref = doc(db, 'siteConfig', 'main')
+      await setDoc(ref, { ...siteData, ...updates }, { merge: true })
+    } catch (e) {
+      console.error('Error guardando en Firebase:', e)
+    }
+  }
+
+  return (
+    <SiteContext.Provider value={{ siteData, updateSiteData, loading }}>
+      {children}
+    </SiteContext.Provider>
+  )
+}
+
+export const useSite = () => useContext(SiteContext)
+</file>
+
+<file path="src/emailjs.js">
+// ╔══════════════════════════════════════════════════════════╗
+// ║  📧 CONFIGURA EMAILJS AQUÍ                               ║
+// ║  1. Ve a https://www.emailjs.com → crea una cuenta       ║
+// ║  2. Agrega un Email Service (Gmail, Outlook, etc.)       ║
+// ║  3. Crea un Email Template con estas variables:          ║
+// ║     {{from_name}}, {{from_email}}, {{phone}},            ║
+// ║     {{barbershop}}, {{message}}, {{reply_to}}            ║
+// ║  4. Copia los IDs y pégalos abajo                        ║
+// ╚══════════════════════════════════════════════════════════╝
+
+export const EMAILJS_CONFIG = {
+  SERVICE_ID:  'TU_SERVICE_ID',
+  TEMPLATE_ID: 'TU_TEMPLATE_ID',
+  PUBLIC_KEY:  'TU_PUBLIC_KEY',
+}
+
+// ── Template sugerido para EmailJS ───────────────────────────
+//  Asunto: Nueva consulta de {{from_name}} — King Barber's
+//
+//  Hola equipo King Barber's,
+//
+//  Han recibido una nueva consulta:
+//
+//  Nombre:      {{from_name}}
+//  Email:       {{from_email}}
+//  Teléfono:    {{phone}}
+//  Barbería:    {{barbershop}}
+//  Mensaje:     {{message}}
+//
+//  ──────────────────────────────────
+//  King Barber's — The Best Barber's of the World
+//  Av. Corrientes 1234, Buenos Aires, Argentina
+</file>
+
+<file path="src/firebase.js">
+// ╔══════════════════════════════════════════════════════════╗
+// ║  🔥 CONFIGURA TUS CREDENCIALES DE FIREBASE AQUÍ          ║
+// ║  1. Ve a https://console.firebase.google.com             ║
+// ║  2. Crea un proyecto → Agrega una app web                ║
+// ║  3. Copia tu firebaseConfig y pégalo abajo               ║
+// ║  4. Habilita Firestore Database en modo producción       ║
+// ║  5. Habilita Authentication si deseas login de admins    ║
+// ╚══════════════════════════════════════════════════════════╝
+
+import { initializeApp } from 'firebase/app'
+import { getFirestore } from 'firebase/firestore'
+import { getAuth } from 'firebase/auth'
+import { getStorage } from 'firebase/storage'
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBfgCYTp21im0DdXo9ilYJQ6sZtj3CUS5Q",
+  authDomain: "king-barbers.firebaseapp.com",
+  projectId: "king-barbers",
+  storageBucket: "king-barbers.firebasestorage.app",
+  messagingSenderId: "651168133002",
+  appId: "1:651168133002:web:73d7acbfe9e2b7b02a6273"
+}
+
+const app     = initializeApp(firebaseConfig)
+export const db      = getFirestore(app)
+export const auth    = getAuth(app)
+export const storage = getStorage(app)
+export default app
+</file>
+
+<file path="src/main.jsx">
+import React from 'react'
+import ReactDOM from 'react-dom/client'
+import { BrowserRouter } from 'react-router-dom'
+import App from './App'
+import './styles/globals.css'
+
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <React.StrictMode>
+    <BrowserRouter>
+      <App />
+    </BrowserRouter>
+  </React.StrictMode>
+)
+</file>
+
+<file path="src/pages/Admin.jsx">
+import React, { useState } from 'react'
+import { Link } from 'react-router-dom'
+import toast from 'react-hot-toast'
+import { FaSave, FaArrowLeft, FaImage, FaLink, FaInfo, FaChartLine } from 'react-icons/fa'
+import { useSite } from '../context/SiteContext'
+
+const TABS = [
+  { id:'general',   label:'General',   icon: FaInfo      },
+  { id:'contact',   label:'Contacto',  icon: FaLink      },
+  { id:'social',    label:'Redes',     icon: FaLink      },
+  { id:'images',    label:'Imágenes',  icon: FaImage     },
+  { id:'stats',     label:'Estadísticas', icon: FaChartLine },
+]
+
+export default function Admin() {
+  const { siteData, updateSiteData } = useSite()
+  const [tab,     setTab]     = useState('general')
+  const [local,   setLocal]   = useState(siteData)
+  const [saving,  setSaving]  = useState(false)
+
+  const set = (field, val) => setLocal(p => ({ ...p, [field]: val }))
+
+  const save = async () => {
+    setSaving(true)
+    try {
+      await updateSiteData(local)
+      toast.success('Cambios guardados correctamente')
+    } catch {
+      toast.error('Error al guardar')
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  const InputField = ({ label, field, type='text', help }) => (
+    <div>
+      <label className="block text-xs tracking-[0.2em] uppercase text-cream/50 mb-2">{label}</label>
+      <input type={type} value={local[field] || ''} onChange={e => set(field, e.target.value)}
+        className="w-full px-4 py-3 text-sm" />
+      {help && <p className="text-cream/30 text-xs mt-1">{help}</p>}
+    </div>
+  )
+
+  return (
+    <div className="min-h-screen bg-black">
+      {/* Top bar */}
+      <header className="bg-black-soft border-b border-gold/10 px-6 py-4 flex items-center justify-between">
+        <div className="flex items-center gap-4">
+          <Link to="/" className="text-cream/40 hover:text-gold transition-colors">
+            <FaArrowLeft size={14} />
+          </Link>
+          <div>
+            <div className="font-display font-bold text-cream">Panel de Administración</div>
+            <div className="text-cream/30 text-xs tracking-widest">King Barber's</div>
+          </div>
+        </div>
+        <button onClick={save} disabled={saving}
+          className="btn-gold flex items-center gap-2 text-xs py-2 px-5 disabled:opacity-50">
+          <FaSave size={12} /> {saving ? 'Guardando...' : 'Guardar cambios'}
+        </button>
+      </header>
+
+      <div className="flex h-[calc(100vh-65px)]">
+        {/* Sidebar */}
+        <aside className="w-56 bg-black-soft border-r border-gold/10 p-4 shrink-0">
+          <nav className="space-y-1">
+            {TABS.map(t => (
+              <button key={t.id} onClick={() => setTab(t.id)}
+                className={`w-full flex items-center gap-3 px-4 py-3 text-sm transition-all rounded-none
+                  ${tab === t.id ? 'bg-gold/10 text-gold border-l-2 border-gold' : 'text-cream/50 hover:text-cream hover:bg-white/5'}`}>
+                <t.icon size={13} /> {t.label}
+              </button>
+            ))}
+          </nav>
+        </aside>
+
+        {/* Content */}
+        <main className="flex-1 overflow-y-auto p-8">
+          <div className="max-w-2xl space-y-6">
+
+            {tab === 'general' && <>
+              <h2 className="font-display text-xl font-bold text-cream mb-6">Información General</h2>
+              <InputField label="Nombre del sitio"  field="name"        />
+              <InputField label="Tagline"            field="tagline"     />
+              <div>
+                <label className="block text-xs tracking-[0.2em] uppercase text-cream/50 mb-2">Descripción</label>
+                <textarea value={local.description || ''} onChange={e => set('description', e.target.value)}
+                  rows={4} className="w-full px-4 py-3 text-sm resize-none" />
+              </div>
+              <div>
+                <label className="block text-xs tracking-[0.2em] uppercase text-cream/50 mb-2">Texto "Sobre Nosotros"</label>
+                <textarea value={local.aboutText || ''} onChange={e => set('aboutText', e.target.value)}
+                  rows={5} className="w-full px-4 py-3 text-sm resize-none" />
+              </div>
+            </>}
+
+            {tab === 'contact' && <>
+              <h2 className="font-display text-xl font-bold text-cream mb-6">Datos de Contacto</h2>
+              <InputField label="Dirección"  field="address"   />
+              <InputField label="Teléfono"   field="phone"     />
+              <InputField label="WhatsApp (sin +, con código de país)" field="whatsapp" help="Ej: 5491145678900" />
+              <InputField label="Email"      field="email"     type="email" />
+            </>}
+
+            {tab === 'social' && <>
+              <h2 className="font-display text-xl font-bold text-cream mb-6">Redes Sociales</h2>
+              {['instagram','facebook','twitter','youtube','tiktok'].map(n => (
+                <InputField key={n} label={n.charAt(0).toUpperCase()+n.slice(1)} field={n} />
+              ))}
+            </>}
+
+            {tab === 'images' && <>
+              <h2 className="font-display text-xl font-bold text-cream mb-6">URLs de Imágenes</h2>
+              <p className="text-cream/40 text-sm mb-6">Ingresa URLs públicas de imágenes (Unsplash, Cloudinary, etc.)</p>
+              <InputField label="Hero — Imagen principal" field="heroImage"  />
+              <InputField label="Hero — Imagen secundaria" field="heroImage2" />
+              <InputField label="Sobre nosotros"           field="aboutImage" />
+
+              <div className="mt-6">
+                <label className="block text-xs tracking-[0.2em] uppercase text-cream/50 mb-3">Galería (6 URLs, una por línea)</label>
+                <textarea
+                  value={(local.gallery || []).join('\n')}
+                  onChange={e => set('gallery', e.target.value.split('\n').filter(Boolean))}
+                  rows={7} className="w-full px-4 py-3 text-sm resize-none font-mono text-xs"
+                  placeholder="https://images.unsplash.com/..." />
+              </div>
+            </>}
+
+            {tab === 'stats' && <>
+              <h2 className="font-display text-xl font-bold text-cream mb-6">Estadísticas del Hero</h2>
+              {(local.stats || []).map((stat, i) => (
+                <div key={i} className="grid grid-cols-2 gap-4 p-4 border border-white/5 bg-black-card mb-3">
+                  <div>
+                    <label className="block text-xs tracking-[0.2em] uppercase text-cream/50 mb-2">Valor</label>
+                    <input value={stat.value} onChange={e => {
+                      const updated = [...local.stats]
+                      updated[i] = { ...updated[i], value: e.target.value }
+                      set('stats', updated)
+                    }} className="w-full px-4 py-3 text-sm" />
+                  </div>
+                  <div>
+                    <label className="block text-xs tracking-[0.2em] uppercase text-cream/50 mb-2">Etiqueta</label>
+                    <input value={stat.label} onChange={e => {
+                      const updated = [...local.stats]
+                      updated[i] = { ...updated[i], label: e.target.value }
+                      set('stats', updated)
+                    }} className="w-full px-4 py-3 text-sm" />
+                  </div>
+                </div>
+              ))}
+            </>}
+
+          </div>
+        </main>
+      </div>
+    </div>
+  )
+}
+</file>
+
+<file path="src/pages/Home.jsx">
+import React from 'react'
+import HeroSection       from '../components/sections/HeroSection'
+import StatsSection      from '../components/sections/StatsSection'
+import ServicesSection   from '../components/sections/ServicesSection'
+import PlansSection      from '../components/sections/PlansSection'
+import AboutSection      from '../components/sections/AboutSection'
+import GallerySection    from '../components/sections/GallerySection'
+import TestimonialsSection from '../components/sections/TestimonialsSection'
+import ContactSection    from '../components/sections/ContactSection'
+
+export default function Home() {
+  return (
+    <main>
+      <HeroSection />
+      <StatsSection />
+      <ServicesSection />
+      <PlansSection />
+      <AboutSection />
+      <GallerySection />
+      <TestimonialsSection />
+      <ContactSection />
+    </main>
+  )
+}
+</file>
+
+<file path="src/pages/NotFound.jsx">
+import React from 'react'
+import { Link } from 'react-router-dom'
+
+export default function NotFound() {
+  return (
+    <div className="min-h-screen flex flex-col items-center justify-center text-center px-6 pt-32 pb-20">
+      <div className="text-6xl mb-6 animate-float">👑</div>
+      <h1 className="font-display text-8xl font-black gold-gradient mb-4">404</h1>
+      <p className="text-cream/50 text-lg mb-8">Esta página no existe en el reino.</p>
+      <Link to="/" className="btn-gold">Volver al inicio</Link>
+    </div>
+  )
+}
+</file>
+
+<file path="src/styles/globals.css">
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --gold:        #C9A84C;
+  --gold-light:  #E8C97A;
+  --gold-dark:   #8B6914;
+  --black:       #0A0A0A;
+  --black-soft:  #111111;
+  --black-card:  #161616;
+  --cream:       #F5EDD8;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--black);
+  color: var(--cream);
+  font-family: 'DM Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--black-soft); }
+::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 3px; }
+
+.gold-gradient {
+  background: linear-gradient(135deg, #C9A84C 0%, #E8C97A 50%, #C9A84C 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gold-border-gradient {
+  border: 1px solid transparent;
+  background-clip: padding-box;
+  position: relative;
+}
+
+.gold-border-gradient::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, #C9A84C, #8B6914, #C9A84C);
+  z-index: -1;
+}
+
+.section-divider {
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #C9A84C, transparent);
+  margin: 0 auto 2rem;
+}
+
+.noise-bg {
+  position: relative;
+}
+.noise-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+.card-hover {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card-hover:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 60px rgba(201, 168, 76, 0.15);
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, #C9A84C, #E8C97A, #C9A84C);
+  background-size: 200% auto;
+  color: #0A0A0A;
+  font-weight: 600;
+  padding: 0.85rem 2.5rem;
+  border-radius: 2px;
+  transition: background-position 0.4s ease, transform 0.2s ease, box-shadow 0.3s ease;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}
+.btn-gold:hover {
+  background-position: right center;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(201, 168, 76, 0.4);
+}
+
+.btn-outline-gold {
+  border: 1px solid #C9A84C;
+  color: #C9A84C;
+  padding: 0.85rem 2.5rem;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+.btn-outline-gold:hover {
+  background: rgba(201, 168, 76, 0.1);
+  box-shadow: 0 0 20px rgba(201, 168, 76, 0.2);
+}
+
+input, textarea, select {
+  background: #1A1A1A !important;
+  border: 1px solid #2A2A2A !important;
+  color: #F5EDD8 !important;
+  border-radius: 2px;
+  transition: border-color 0.2s ease;
+}
+input:focus, textarea:focus, select:focus {
+  outline: none !important;
+  border-color: #C9A84C !important;
+  box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.1) !important;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0px); }
+  50%      { transform: translateY(-12px); }
+}
+@keyframes fadeUp {
+  0%   { opacity: 0; transform: translateY(30px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+</file>
+
+<file path="tailwind.config.js">
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: ['./index.html', './src/**/*.{js,jsx}'],
+  theme: {
+    extend: {
+      fontFamily: {
+        display: ['"Playfair Display"', 'serif'],
+        body:    ['"DM Sans"', 'sans-serif'],
+        accent:  ['"Cormorant Garamond"', 'serif'],
+      },
+      colors: {
+        gold:  { DEFAULT: '#C9A84C', light: '#E8C97A', dark: '#8B6914' },
+        black: { DEFAULT: '#0A0A0A', soft: '#111111', card: '#161616' },
+        cream: { DEFAULT: '#F5EDD8', soft: '#FAF5EC' },
+      },
+      animation: {
+        'fade-up':   'fadeUp 0.7s ease forwards',
+        'fade-in':   'fadeIn 0.5s ease forwards',
+        'shimmer':   'shimmer 2s linear infinite',
+        'float':     'float 6s ease-in-out infinite',
+      },
+      keyframes: {
+        fadeUp:  { '0%': { opacity:'0', transform:'translateY(30px)' }, '100%': { opacity:'1', transform:'translateY(0)' } },
+        fadeIn:  { '0%': { opacity:'0' }, '100%': { opacity:'1' } },
+        shimmer: { '0%': { backgroundPosition:'200% 0' }, '100%': { backgroundPosition:'-200% 0' } },
+        float:   { '0%,100%': { transform:'translateY(0px)' }, '50%': { transform:'translateY(-12px)' } },
+      },
+    },
+  },
+  plugins: [],
+}
+</file>
+
+<file path="vite.config.js">
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+
+export default defineConfig({
+  plugins: [react()],
+})
+</file>
+
+</files>
