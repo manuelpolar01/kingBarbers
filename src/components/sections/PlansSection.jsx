@@ -2,9 +2,12 @@ import React from 'react'
 import { FaCheck } from 'react-icons/fa'
 import SectionWrapper from '../SectionWrapper'
 import { useSite } from '../../context/SiteContext'
+import { useLang } from '../../context/LangContext'
 
 export default function PlansSection() {
   const { siteData } = useSite()
+  const { t } = useLang()
+  const p = t.plans
   const plans = siteData.plans || []
 
   return (
@@ -12,10 +15,10 @@ export default function PlansSection() {
       <div className="max-w-7xl mx-auto px-6">
         <div className="text-center mb-20">
           <span className="text-gold text-xs tracking-[0.4em] uppercase font-body font-medium">
-            Planes & Precios
+            {p.label}
           </span>
           <h2 className="font-display text-4xl md:text-5xl font-bold text-cream mt-3 mb-4">
-            Elige el plan ideal para tu negocio
+            {p.title}
           </h2>
           <div className="section-divider" />
         </div>
@@ -27,14 +30,14 @@ export default function PlansSection() {
           {plans.map((plan) => (
             <div
               key={plan.id}
-              className={`relative p-8 border transition-all duration-300
+              className={`relative px-8 py-8 border transition-all duration-300
                 ${plan.highlight
                   ? 'bg-gold/5 border-gold shadow-[0_0_60px_rgba(201,168,76,0.15)] scale-105'
                   : 'bg-black-card border-white/5 hover:border-gold/30'}`}
             >
               {plan.highlight && (
                 <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-gold text-black text-[10px] tracking-[0.2em] uppercase font-bold px-4 py-1.5 whitespace-nowrap">
-                  Más Popular
+                  {p.popular}
                 </div>
               )}
 
@@ -66,7 +69,7 @@ export default function PlansSection() {
                 className={`w-full py-3 text-xs tracking-widest uppercase font-semibold transition-all
                   ${plan.highlight ? 'btn-gold' : 'btn-outline-gold'}`}
               >
-                Empezar ahora
+                {p.cta}
               </button>
             </div>
           ))}

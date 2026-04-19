@@ -58,9 +58,12 @@ src/components/sections/ServicesSection.jsx
 src/components/sections/StatsSection.jsx
 src/components/sections/TestimonialsSection.jsx
 src/components/SectionWrapper.jsx
+src/context/LangContext.jsx
 src/context/SiteContext.jsx
 src/emailjs.js
 src/firebase.js
+src/i18n/es.js
+src/i18n/it.js
 src/main.jsx
 src/pages/Admin.jsx
 src/pages/Home.jsx
@@ -72,6 +75,211 @@ vite.config.js
 
 <files>
 This section contains the contents of the repository's files.
+
+<file path="src/context/LangContext.jsx">
+import React, { createContext, useContext, useState, useEffect } from 'react'
+import { it } from '../i18n/it'
+import { es } from '../i18n/es'
+import { useSite } from './SiteContext'
+
+const LANGS = { it, es }
+const LangContext = createContext(null)
+
+export function LangProvider({ children }) {
+  const { siteData, updateSiteData } = useSite()
+  const [lang, setLang] = useState('it')
+
+  useEffect(() => {
+    if (siteData?.lang && LANGS[siteData.lang]) {
+      setLang(siteData.lang)
+    }
+  }, [siteData?.lang])
+
+  const switchLang = async (code) => {
+    if (!LANGS[code]) return
+    setLang(code)
+    await updateSiteData({ lang: code })
+  }
+
+  return (
+    <LangContext.Provider value={{ lang, t: LANGS[lang], switchLang }}>
+      {children}
+    </LangContext.Provider>
+  )
+}
+
+export const useLang = () => useContext(LangContext)
+</file>
+
+<file path="src/i18n/es.js">
+export const es = {
+  nav: {
+    inicio: 'Inicio', servicios: 'Servicios', planes: 'Planes',
+    nosotros: 'Nosotros', galeria: 'Galería',
+    testimonios: 'Testimonios', contacto: 'Contacto',
+    admin: 'Panel Admin', contactar: 'Contactar',
+  },
+  hero: {
+    badge: 'La Plataforma #1 para Barberías',
+    cta1: 'Solicitar Demo', cta2: 'WhatsApp', cta3: 'Ver planes', scroll: 'Scroll',
+  },
+  services: {
+    label: 'Lo que ofrecemos',
+    title: 'Todo lo que tu barbería necesita',
+    subtitle: 'Una plataforma completa diseñada por expertos en el negocio de las barberías.',
+  },
+  plans: {
+    label: 'Planes & Precios',
+    title: 'Elige el plan ideal para tu negocio',
+    cta: 'Empezar ahora', popular: 'Más Popular',
+  },
+  about: {
+    label: 'Nuestra historia',
+    title1: 'Nacidos en Buenos Aires,', title2: 'crecemos en el mundo',
+    cta: 'Trabajar con nosotros',
+    badges: ['Presencia global', 'Calidad certificada', 'Equipo dedicado'],
+  },
+  gallery: { label: 'Galería', title: 'El arte detrás del filo' },
+  testimonials: { label: 'Testimonios', title: 'Lo que dicen nuestros clientes' },
+  contact: {
+    label: 'Contacto', title: '¿Listo para crecer?',
+    subtitle: "Cuéntanos sobre tu barbería y te mostraremos cómo King Barber's puede transformar tu negocio.",
+    info: 'Información de contacto', social: 'Redes sociales',
+    whatsapp: 'WhatsApp', instagram: 'Instagram',
+    benefits: {
+      title: 'Al contactarnos recibirás',
+      items: [
+        'Demo personalizada de la plataforma',
+        'Asesoría gratuita de 30 minutos',
+        'Propuesta adaptada a tu negocio',
+        'Respuesta en menos de 24 horas',
+      ],
+    },
+    form: {
+      name: 'Nombre completo', email: 'Email', phone: 'Teléfono',
+      barbershop: 'Nombre de tu barbería',
+      barbershopPlaceholder: 'The Crown Barbershop (opcional)',
+      interest: '¿Qué estás buscando?', message: 'Mensaje',
+      messagePlaceholder: 'Cuéntanos sobre tu barbería y lo que necesitas...',
+      submit: 'Enviar consulta', submitting: 'Enviando...',
+      privacy: 'Al enviar este formulario aceptás nuestra política de privacidad.',
+      namePlaceholder: 'Juan García', emailPlaceholder: 'juan@barberia.com',
+      phonePlaceholder: '611 234 567',
+    },
+    errors: {
+      name: 'El nombre es requerido', email: 'El email es requerido',
+      emailInvalid: 'Email inválido', phone: 'El teléfono es obligatorio',
+      interest: 'Selecciona una opción', message: 'El mensaje es requerido',
+    },
+    interest: [
+      { value: 'starter',       label: 'Plan Starter — $29/mes'     },
+      { value: 'pro',           label: 'Plan Pro — $79/mes'         },
+      { value: 'enterprise',    label: 'Plan Enterprise — A medida' },
+      { value: 'independiente', label: 'Proyecto independiente'     },
+      { value: 'demo',          label: 'Solo quiero ver una demo'   },
+      { value: 'info',          label: 'Más información'            },
+      { value: 'otro',          label: 'Otro'                       },
+    ],
+    success: '¡Consulta enviada! Te contactaremos pronto.',
+    error: 'Error al enviar. Intenta por WhatsApp.',
+  },
+  footer: {
+    platform: 'Plataforma',
+    platformLinks: ['Características', 'Planes & Precios', 'Integraciones', 'Actualizaciones', 'API Docs', 'Status'],
+    company: 'Empresa',
+    companyLinks: ['Nosotros', 'Blog', 'Casos de éxito', 'Partners', 'Trabaja con nosotros', 'Legal & Privacidad'],
+    contact: 'Contacto',
+    legal: ['Términos', 'Privacidad', 'Cookies'],
+    rights: 'Todos los derechos reservados',
+  },
+  ui: { close: 'Cerrar', prev: 'Anterior', next: 'Siguiente', scroll: 'Scroll' },
+}
+</file>
+
+<file path="src/i18n/it.js">
+export const it = {
+  nav: {
+    inicio: 'Home', servicios: 'Servizi', planes: 'Piani',
+    nosotros: 'Chi siamo', galeria: 'Galleria',
+    testimonios: 'Testimonianze', contacto: 'Contatti',
+    admin: 'Pannello Admin', contactar: 'Contattaci',
+  },
+  hero: {
+    badge: 'La Piattaforma #1 per Barberie',
+    cta1: 'Richiedi una Demo', cta2: 'WhatsApp', cta3: 'Vedi i piani', scroll: 'Scorri',
+  },
+  services: {
+    label: 'Cosa offriamo',
+    title: 'Tutto ciò che la tua barberia ha bisogno',
+    subtitle: 'Una piattaforma completa progettata da esperti del settore.',
+  },
+  plans: {
+    label: 'Piani e Prezzi',
+    title: 'Scegli il piano ideale per il tuo business',
+    cta: 'Inizia ora', popular: 'Più Popolare',
+  },
+  about: {
+    label: 'La nostra storia',
+    title1: 'Nati a Buenos Aires,', title2: 'cresciamo nel mondo',
+    cta: 'Lavora con noi',
+    badges: ['Presenza globale', 'Qualità certificata', 'Team dedicato'],
+  },
+  gallery: { label: 'Galleria', title: "L'arte dietro il filo" },
+  testimonials: { label: 'Testimonianze', title: 'Cosa dicono i nostri clienti' },
+  contact: {
+    label: 'Contatti', title: 'Pronto a crescere?',
+    subtitle: "Raccontaci della tua barberia e ti mostreremo come King Barber's può trasformare il tuo business.",
+    info: 'Informazioni di contatto', social: 'Social media',
+    whatsapp: 'WhatsApp', instagram: 'Instagram',
+    benefits: {
+      title: 'Contattandoci riceverai',
+      items: [
+        'Demo personalizzata della piattaforma',
+        'Consulenza gratuita di 30 minuti',
+        'Proposta su misura per il tuo business',
+        'Risposta entro 24 ore',
+      ],
+    },
+    form: {
+      name: 'Nome completo', email: 'Email', phone: 'Telefono',
+      barbershop: 'Nome della tua barberia',
+      barbershopPlaceholder: 'Barbiere dal 1990 (opzionale)',
+      interest: 'Cosa stai cercando?', message: 'Messaggio',
+      messagePlaceholder: 'Raccontaci della tua barberia e di cosa hai bisogno...',
+      submit: 'Invia richiesta', submitting: 'Invio in corso...',
+      privacy: 'Inviando questo modulo accetti la nostra informativa sulla privacy.',
+      namePlaceholder: 'Marco Rossi', emailPlaceholder: 'marco@barberia.it',
+      phonePlaceholder: '320 123 4567',
+    },
+    errors: {
+      name: 'Il nome è obbligatorio', email: "L'email è obbligatoria",
+      emailInvalid: 'Email non valida', phone: 'Il telefono è obbligatorio',
+      interest: "Seleziona un'opzione", message: 'Il messaggio è obbligatorio',
+    },
+    interest: [
+      { value: 'starter',       label: 'Piano Starter — $29/mese'       },
+      { value: 'pro',           label: 'Piano Pro — $79/mese'           },
+      { value: 'enterprise',    label: 'Piano Enterprise — Su misura'   },
+      { value: 'independiente', label: 'Progetto indipendente'          },
+      { value: 'demo',          label: 'Voglio solo vedere una demo'    },
+      { value: 'info',          label: 'Ho bisogno di più informazioni' },
+      { value: 'altro',         label: 'Altro'                          },
+    ],
+    success: 'Richiesta inviata! Ti contatteremo presto.',
+    error: "Errore nell'invio. Prova tramite WhatsApp.",
+  },
+  footer: {
+    platform: 'Piattaforma',
+    platformLinks: ['Funzionalità', 'Piani e Prezzi', 'Integrazioni', 'Aggiornamenti', 'API Docs', 'Status'],
+    company: 'Azienda',
+    companyLinks: ['Chi siamo', 'Blog', 'Casi di successo', 'Partner', 'Lavora con noi', 'Legal & Privacy'],
+    contact: 'Contatti',
+    legal: ['Termini', 'Privacy', 'Cookie'],
+    rights: 'Tutti i diritti riservati',
+  },
+  ui: { close: 'Chiudi', prev: 'Precedente', next: 'Successivo', scroll: 'Scorri' },
+}
+</file>
 
 <file path=".gitignore">
 node_modules
@@ -89,8 +297,34 @@ dist
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/crown.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="King Barber's — The Best Barber's of the World. Reservas online para las mejores barberías del mundo." />
+
+    <!-- SEO primario -->
     <title>King Barber's — The Best Barber's of the World</title>
+    <meta name="description" content="Plataforma de reservas online para barberías de élite. Gestiona citas, pagos y clientes desde un solo panel. Más de 1.200 barberías en 48 países." />
+    <meta name="keywords" content="barbería, reservas online, software barbería, gestión barbería, booking barbería, king barbers" />
+    <meta name="author" content="King Barber's" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://kingbarbers.com/" />
+
+    <!-- Open Graph (WhatsApp, Facebook, LinkedIn) -->
+    <meta property="og:type"        content="website" />
+    <meta property="og:url"         content="https://kingbarbers.com/" />
+    <meta property="og:title"       content="King Barber's — The Best Barber's of the World" />
+    <meta property="og:description" content="Plataforma de reservas online para barberías de élite. Más de 1.200 barberías en 48 países." />
+    <meta property="og:image"       content="https://kingbarbers.com/og-image.jpg" />
+    <meta property="og:locale"      content="es_ES" />
+    <meta property="og:locale:alternate" content="es_AR" />
+    <meta property="og:locale:alternate" content="es_MX" />
+    <meta property="og:site_name"   content="King Barber's" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card"        content="summary_large_image" />
+    <meta name="twitter:site"        content="@kingbarbers" />
+    <meta name="twitter:title"       content="King Barber's — The Best Barber's of the World" />
+    <meta name="twitter:description" content="Plataforma de reservas online para barberías de élite." />
+    <meta name="twitter:image"       content="https://kingbarbers.com/og-image.jpg" />
+
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
@@ -115,7 +349,7 @@ dist
   },
   "dependencies": {
     "emailjs-com": "^3.2.0",
-    "firebase": "^10.12.2",
+    "firebase": "^10.14.1",
     "framer-motion": "^11.3.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
@@ -209,6 +443,7 @@ import React from 'react'
 import { Routes, Route } from 'react-router-dom'
 import { Toaster } from 'react-hot-toast'
 import { SiteProvider } from './context/SiteContext'
+import { LangProvider } from './context/LangContext'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import Home from './pages/Home'
@@ -218,18 +453,20 @@ import NotFound from './pages/NotFound'
 export default function App() {
   return (
     <SiteProvider>
-      <Toaster
-        position="top-right"
-        toastOptions={{
-          style: { background:'#161616', color:'#F5EDD8', border:'1px solid #C9A84C' },
-          success: { iconTheme: { primary:'#C9A84C', secondary:'#0A0A0A' } },
-        }}
-      />
-      <Routes>
-        <Route path="/" element={<><Navbar /><Home /><Footer /></>} />
-        <Route path="/admin" element={<Admin />} />
-        <Route path="*" element={<><Navbar /><NotFound /><Footer /></>} />
-      </Routes>
+      <LangProvider>
+        <Toaster
+          position="top-right"
+          toastOptions={{
+            style: { background: '#161616', color: '#F5EDD8', border: '1px solid #C9A84C' },
+            success: { iconTheme: { primary: '#C9A84C', secondary: '#0A0A0A' } },
+          }}
+        />
+        <Routes>
+          <Route path="/"      element={<><Navbar /><Home /><Footer /></>} />
+          <Route path="/admin" element={<Admin />} />
+          <Route path="*"      element={<><Navbar /><NotFound /><Footer /></>} />
+        </Routes>
+      </LangProvider>
     </SiteProvider>
   )
 }
@@ -338,25 +575,26 @@ export default function Footer() {
 
 <file path="src/components/Navbar.jsx">
 import React, { useState, useEffect } from 'react'
-import { Link } from 'react-router-dom'
 import { FaBars, FaTimes } from 'react-icons/fa'
 import { useSite } from '../context/SiteContext'
+import { useLang } from '../context/LangContext'
 
-const NAV_LINKS = [
-  { label:'Inicio',       href:'#hero'       },
-  { label:'Servicios',    href:'#servicios'  },
-  { label:'Planes',       href:'#planes'     },
-  { label:'Nosotros',     href:'#nosotros'   },
-  { label:'Galería',      href:'#galeria'    },
-  { label:'Testimonios',  href:'#testimonios'},
-  { label:'Contacto',     href:'#contacto'   },
+const NAV_LINKS = (t) => [
+  { label: t.nav.inicio,      href: '#hero'        },
+  { label: t.nav.servicios,   href: '#servicios'   },
+  { label: t.nav.planes,      href: '#planes'      },
+  { label: t.nav.nosotros,    href: '#nosotros'    },
+  { label: t.nav.galeria,     href: '#galeria'     },
+  { label: t.nav.testimonios, href: '#testimonios' },
+  { label: t.nav.contacto,    href: '#contacto'    },
 ]
 
 export default function Navbar() {
-  const { siteData } = useSite()
-  const [open,       setOpen]       = useState(false)
-  const [scrolled,   setScrolled]   = useState(false)
-  const [activeLink, setActiveLink] = useState('')
+  const { siteData }             = useSite()
+  const { lang, t, switchLang }  = useLang()
+  const [open,     setOpen]      = useState(false)
+  const [scrolled, setScrolled]  = useState(false)
+  const [active,   setActive]    = useState('')
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 50)
@@ -365,15 +603,18 @@ export default function Navbar() {
   }, [])
 
   const handleNav = (href) => {
-    setActiveLink(href)
+    setActive(href)
     setOpen(false)
-    const el = document.querySelector(href)
-    if (el) el.scrollIntoView({ behavior:'smooth' })
+    document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' })
   }
 
+  const links = NAV_LINKS(t)
+
   return (
-    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled ? 'bg-black/95 backdrop-blur-md border-b border-gold/10 py-3' : 'bg-transparent py-6'}`}>
+    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500
+      ${scrolled ? 'bg-black/95 backdrop-blur-md border-b border-gold/10 py-3' : 'bg-transparent py-6'}`}>
       <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
+
         {/* Logo */}
         <button onClick={() => handleNav('#hero')} className="flex items-center gap-3 group">
           <span className="text-2xl">👑</span>
@@ -387,12 +628,12 @@ export default function Navbar() {
 
         {/* Desktop links */}
         <ul className="hidden lg:flex items-center gap-8">
-          {NAV_LINKS.map(link => (
+          {links.map(link => (
             <li key={link.href}>
               <button
                 onClick={() => handleNav(link.href)}
                 className={`text-xs font-body font-medium tracking-[0.15em] uppercase transition-colors
-                  ${activeLink === link.href ? 'text-gold' : 'text-cream/70 hover:text-gold'}`}
+                  ${active === link.href ? 'text-gold' : 'text-cream/70 hover:text-gold'}`}
               >
                 {link.label}
               </button>
@@ -400,18 +641,34 @@ export default function Navbar() {
           ))}
         </ul>
 
-        {/* CTA */}
+        {/* Desktop right — SIN botón admin */}
         <div className="hidden lg:flex items-center gap-4">
-          <Link to="/admin" className="btn-outline-gold text-xs py-2 px-4">
-            Panel Admin
-          </Link>
-          <button onClick={() => handleNav('#contacto')} className="btn-gold text-xs py-2 px-5">
-            Contactar
+          {/* Selector idioma */}
+          <div className="flex items-center gap-1 border border-white/10 p-0.5">
+            {['it', 'es'].map(code => (
+              <button
+                key={code}
+                onClick={() => switchLang(code)}
+                className={`px-2.5 py-1 text-xs transition-all
+                  ${lang === code ? 'bg-gold text-black font-bold' : 'text-cream/40 hover:text-cream'}`}
+              >
+                {code === 'it' ? '🇮🇹' : '🇪🇸'}
+              </button>
+            ))}
+          </div>
+          <button
+            onClick={() => handleNav('#contacto')}
+            className="btn-gold text-xs py-2 px-5"
+          >
+            {t.nav.contactar}
           </button>
         </div>
 
         {/* Mobile toggle */}
-        <button onClick={() => setOpen(!open)} className="lg:hidden text-cream/70 hover:text-gold transition-colors p-2">
+        <button
+          onClick={() => setOpen(!open)}
+          className="lg:hidden text-cream/70 hover:text-gold transition-colors p-2"
+        >
           {open ? <FaTimes size={20} /> : <FaBars size={20} />}
         </button>
       </div>
@@ -419,7 +676,19 @@ export default function Navbar() {
       {/* Mobile menu */}
       {open && (
         <div className="lg:hidden bg-black-soft border-t border-gold/10 px-6 py-6">
-          {NAV_LINKS.map(link => (
+          <div className="flex gap-2 mb-4 pb-4 border-b border-white/5">
+            {['it', 'es'].map(code => (
+              <button
+                key={code}
+                onClick={() => switchLang(code)}
+                className={`flex items-center gap-1.5 px-3 py-1.5 text-xs border transition-all
+                  ${lang === code ? 'border-gold bg-gold/10 text-gold' : 'border-white/10 text-cream/40 hover:text-cream'}`}
+              >
+                {code === 'it' ? '🇮🇹 Italiano' : '🇪🇸 Español'}
+              </button>
+            ))}
+          </div>
+          {links.map(link => (
             <button
               key={link.href}
               onClick={() => handleNav(link.href)}
@@ -428,10 +697,12 @@ export default function Navbar() {
               {link.label}
             </button>
           ))}
-          <div className="flex gap-3 mt-6">
-            <Link to="/admin" className="btn-outline-gold text-xs py-2 px-4 flex-1 text-center" onClick={() => setOpen(false)}>Admin</Link>
-            <button onClick={() => handleNav('#contacto')} className="btn-gold text-xs py-2 px-4 flex-1">Contactar</button>
-          </div>
+          <button
+            onClick={() => handleNav('#contacto')}
+            className="btn-gold text-xs py-2 px-4 w-full mt-6"
+          >
+            {t.nav.contactar}
+          </button>
         </div>
       )}
     </nav>
@@ -503,39 +774,215 @@ export default function AboutSection() {
 </file>
 
 <file path="src/components/sections/ContactSection.jsx">
-import React, { useState, useRef } from 'react'
+import React, { useState, useRef, useEffect } from 'react'
 import emailjs from 'emailjs-com'
 import toast from 'react-hot-toast'
-import { FaWhatsapp, FaInstagram, FaEnvelope, FaPhone, FaMapMarkerAlt, FaSpinner } from 'react-icons/fa'
+import {
+  FaWhatsapp, FaInstagram, FaEnvelope, FaPhone,
+  FaMapMarkerAlt, FaSpinner, FaChevronDown, FaSearch,
+} from 'react-icons/fa'
 import SectionWrapper from '../SectionWrapper'
 import { useSite } from '../../context/SiteContext'
 import { EMAILJS_CONFIG } from '../../emailjs'
 
 const PHONE_PREFIXES = [
-  { code:'+54',  country:'🇦🇷 Argentina'   },
-  { code:'+1',   country:'🇺🇸 Estados Unidos'},
-  { code:'+52',  country:'🇲🇽 México'       },
-  { code:'+34',  country:'🇪🇸 España'        },
-  { code:'+55',  country:'🇧🇷 Brasil'        },
-  { code:'+57',  country:'🇨🇴 Colombia'      },
-  { code:'+56',  country:'🇨🇱 Chile'         },
-  { code:'+51',  country:'🇵🇪 Perú'          },
-  { code:'+598', country:'🇺🇾 Uruguay'       },
-  { code:'+591', country:'🇧🇴 Bolivia'       },
-  { code:'+44',  country:'🇬🇧 Reino Unido'   },
-  { code:'+39',  country:'🇮🇹 Italia'        },
-  { code:'+33',  country:'🇫🇷 Francia'       },
-  { code:'+49',  country:'🇩🇪 Alemania'      },
-  { code:'+971', country:'🇦🇪 Emiratos Árabes'},
+  { code: '+39',  flag: '🇮🇹', country: 'Italia'           },
+  { code: '+34',  flag: '🇪🇸', country: 'España'           },
+  { code: '+54',  flag: '🇦🇷', country: 'Argentina'        },
+  { code: '+55',  flag: '🇧🇷', country: 'Brasil'           },
+  { code: '+52',  flag: '🇲🇽', country: 'México'           },
+  { code: '+57',  flag: '🇨🇴', country: 'Colombia'         },
+  { code: '+56',  flag: '🇨🇱', country: 'Chile'            },
+  { code: '+51',  flag: '🇵🇪', country: 'Perú'             },
+  { code: '+58',  flag: '🇻🇪', country: 'Venezuela'        },
+  { code: '+598', flag: '🇺🇾', country: 'Uruguay'          },
+  { code: '+595', flag: '🇵🇾', country: 'Paraguay'         },
+  { code: '+591', flag: '🇧🇴', country: 'Bolivia'          },
+  { code: '+593', flag: '🇪🇨', country: 'Ecuador'          },
+  { code: '+506', flag: '🇨🇷', country: 'Costa Rica'       },
+  { code: '+502', flag: '🇬🇹', country: 'Guatemala'        },
+  { code: '+504', flag: '🇭🇳', country: 'Honduras'         },
+  { code: '+505', flag: '🇳🇮', country: 'Nicaragua'        },
+  { code: '+507', flag: '🇵🇦', country: 'Panamá'           },
+  { code: '+503', flag: '🇸🇻', country: 'El Salvador'      },
+  { code: '+53',  flag: '🇨🇺', country: 'Cuba'             },
+  { code: '+509', flag: '🇭🇹', country: 'Haití'            },
+  { code: '+1787',flag: '🇵🇷', country: 'Puerto Rico'      },
+  { code: '+1809',flag: '🇩🇴', country: 'Rep. Dominicana'  },
+  { code: '+33',  flag: '🇫🇷', country: 'Francia'          },
+  { code: '+49',  flag: '🇩🇪', country: 'Alemania'         },
+  { code: '+44',  flag: '🇬🇧', country: 'Reino Unido'      },
+  { code: '+351', flag: '🇵🇹', country: 'Portugal'         },
+  { code: '+31',  flag: '🇳🇱', country: 'Países Bajos'     },
+  { code: '+32',  flag: '🇧🇪', country: 'Bélgica'          },
+  { code: '+41',  flag: '🇨🇭', country: 'Suiza'            },
+  { code: '+43',  flag: '🇦🇹', country: 'Austria'          },
+  { code: '+30',  flag: '🇬🇷', country: 'Grecia'           },
+  { code: '+48',  flag: '🇵🇱', country: 'Polonia'          },
+  { code: '+40',  flag: '🇷🇴', country: 'Rumanía'          },
+  { code: '+359', flag: '🇧🇬', country: 'Bulgaria'         },
+  { code: '+420', flag: '🇨🇿', country: 'Rep. Checa'       },
+  { code: '+36',  flag: '🇭🇺', country: 'Hungría'          },
+  { code: '+46',  flag: '🇸🇪', country: 'Suecia'           },
+  { code: '+47',  flag: '🇳🇴', country: 'Noruega'          },
+  { code: '+45',  flag: '🇩🇰', country: 'Dinamarca'        },
+  { code: '+358', flag: '🇫🇮', country: 'Finlandia'        },
+  { code: '+353', flag: '🇮🇪', country: 'Irlanda'          },
+  { code: '+352', flag: '🇱🇺', country: 'Luxemburgo'       },
+  { code: '+356', flag: '🇲🇹', country: 'Malta'            },
+  { code: '+357', flag: '🇨🇾', country: 'Chipre'           },
+  { code: '+385', flag: '🇭🇷', country: 'Croacia'          },
+  { code: '+386', flag: '🇸🇮', country: 'Eslovenia'        },
+  { code: '+421', flag: '🇸🇰', country: 'Eslovaquia'       },
+  { code: '+372', flag: '🇪🇪', country: 'Estonia'          },
+  { code: '+371', flag: '🇱🇻', country: 'Letonia'          },
+  { code: '+370', flag: '🇱🇹', country: 'Lituania'         },
+  { code: '+381', flag: '🇷🇸', country: 'Serbia'           },
+  { code: '+387', flag: '🇧🇦', country: 'Bosnia'           },
+  { code: '+382', flag: '🇲🇪', country: 'Montenegro'       },
+  { code: '+355', flag: '🇦🇱', country: 'Albania'          },
+  { code: '+380', flag: '🇺🇦', country: 'Ucrania'          },
+  { code: '+7',   flag: '🇷🇺', country: 'Rusia'            },
+  { code: '+376', flag: '🇦🇩', country: 'Andorra'          },
+  { code: '+354', flag: '🇮🇸', country: 'Islandia'         },
+  { code: '+1',   flag: '🇺🇸', country: 'Estados Unidos'   },
+  { code: '+1',   flag: '🇨🇦', country: 'Canadá'           },
+  { code: '+971', flag: '🇦🇪', country: 'Emiratos Árabes'  },
 ]
 
+const INTEREST_OPTIONS = [
+  { value: 'starter',      label: 'Plan Starter — $29/mes'     },
+  { value: 'pro',          label: 'Plan Pro — $79/mes'         },
+  { value: 'enterprise',   label: 'Plan Enterprise — A medida' },
+  { value: 'independiente',label: 'Proyecto independiente'     },
+  { value: 'demo',         label: 'Solo quiero ver una demo'   },
+  { value: 'info',         label: 'Más información'            },
+  { value: 'otro',         label: 'Otro'                       },
+]
+
+// ─── Selector de prefijo compacto con búsqueda ──────────────────
+function PhonePrefix({ value, onChange }) {
+  const [open,   setOpen]   = useState(false)
+  const [query,  setQuery]  = useState('')
+  const wrapRef  = useRef(null)
+  const inputRef = useRef(null)
+
+  const selected = PHONE_PREFIXES.find(p => p.code === value) || PHONE_PREFIXES[0]
+
+  const filtered = query.trim()
+    ? PHONE_PREFIXES.filter(p =>
+        p.country.toLowerCase().includes(query.toLowerCase()) ||
+        p.code.includes(query)
+      )
+    : PHONE_PREFIXES
+
+  // Cierra al hacer click fuera
+  useEffect(() => {
+    const handler = e => {
+      if (wrapRef.current && !wrapRef.current.contains(e.target)) {
+        setOpen(false)
+        setQuery('')
+      }
+    }
+    document.addEventListener('mousedown', handler)
+    return () => document.removeEventListener('mousedown', handler)
+  }, [])
+
+  // Foco en el input de búsqueda al abrir
+  useEffect(() => {
+    if (open) setTimeout(() => inputRef.current?.focus(), 50)
+  }, [open])
+
+  const select = (code) => {
+    onChange(code)
+    setOpen(false)
+    setQuery('')
+  }
+
+  return (
+    <div ref={wrapRef} className="relative shrink-0">
+      {/* Botón trigger — compacto en móvil */}
+      <button
+        type="button"
+        onClick={() => setOpen(p => !p)}
+        className="flex items-center gap-1.5 px-3 py-3 h-full border border-[#2A2A2A] bg-[#1A1A1A] text-cream/80 hover:border-gold/40 transition-colors min-w-0"
+        style={{ borderRadius: '2px' }}
+      >
+        <span className="text-lg leading-none">{selected.flag}</span>
+        <span className="text-sm font-mono hidden sm:inline">{selected.code}</span>
+        <FaChevronDown
+          size={9}
+          className={`text-cream/30 transition-transform shrink-0 ${open ? 'rotate-180' : ''}`}
+        />
+      </button>
+
+      {/* Dropdown */}
+      {open && (
+        <div className="absolute top-full left-0 z-50 mt-1 w-72 bg-[#1A1A1A] border border-[#2A2A2A] shadow-2xl"
+          style={{ borderRadius: '2px' }}>
+
+          {/* Búsqueda */}
+          <div className="flex items-center gap-2 px-3 py-2.5 border-b border-white/5">
+            <FaSearch size={11} className="text-cream/30 shrink-0" />
+            <input
+              ref={inputRef}
+              type="text"
+              value={query}
+              onChange={e => setQuery(e.target.value)}
+              placeholder="Buscar país o código..."
+              className="flex-1 bg-transparent border-none outline-none text-sm text-cream placeholder-cream/30 p-0"
+              style={{ background: 'transparent', border: 'none', boxShadow: 'none' }}
+            />
+            {query && (
+              <button onClick={() => setQuery('')} className="text-cream/30 hover:text-cream transition-colors">
+                ×
+              </button>
+            )}
+          </div>
+
+          {/* Lista */}
+          <div className="max-h-56 overflow-y-auto">
+            {filtered.length === 0 ? (
+              <div className="px-4 py-6 text-center text-cream/30 text-sm">
+                Sin resultados para "{query}"
+              </div>
+            ) : (
+              filtered.map((p, i) => (
+                <button
+                  key={`${p.code}-${i}`}
+                  type="button"
+                  onClick={() => select(p.code)}
+                  className={`w-full flex items-center gap-3 px-3 py-2.5 text-left text-sm transition-colors
+                    ${p.code === value && p.country === selected.country
+                      ? 'bg-gold/10 text-gold'
+                      : 'text-cream/70 hover:bg-white/5 hover:text-cream'}`}
+                >
+                  <span className="text-base leading-none w-6 text-center shrink-0">{p.flag}</span>
+                  <span className="flex-1 truncate">{p.country}</span>
+                  <span className="font-mono text-xs text-cream/40 shrink-0">{p.code}</span>
+                </button>
+              ))
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
+
+// ─── Componente principal ────────────────────────────────────────
 export default function ContactSection() {
   const { siteData } = useSite()
   const formRef = useRef(null)
   const [sending, setSending] = useState(false)
   const [form, setForm] = useState({
-    from_name:  '', from_email: '', prefix: '+54',
-    phone_num:  '', barbershop: '', message:    '',
+    from_name:  '',
+    from_email: '',
+    prefix:     '+39',   // Italia por defecto
+    phone_num:  '',
+    barbershop: '',
+    interest:   '',
+    message:    '',
   })
   const [errors, setErrors] = useState({})
 
@@ -551,6 +998,7 @@ export default function ContactSection() {
     if (!form.from_email.trim()) e.from_email = 'El email es requerido'
     else if (!form.from_email.includes('@')) e.from_email = 'Email inválido'
     if (!form.phone_num.trim())  e.phone_num  = 'El teléfono es obligatorio'
+    if (!form.interest)          e.interest   = 'Selecciona una opción'
     if (!form.message.trim())    e.message    = 'El mensaje es requerido'
     setErrors(e)
     return Object.keys(e).length === 0
@@ -559,11 +1007,13 @@ export default function ContactSection() {
   const handleSubmit = async e => {
     e.preventDefault()
     if (!validate()) return
-
     setSending(true)
+
+    const interestLabel = INTEREST_OPTIONS.find(o => o.value === form.interest)?.label || form.interest
     const payload = {
       ...form,
       phone:    `${form.prefix} ${form.phone_num}`,
+      interest: interestLabel,
       reply_to: form.from_email,
     }
 
@@ -575,7 +1025,7 @@ export default function ContactSection() {
         EMAILJS_CONFIG.PUBLIC_KEY,
       )
       toast.success('¡Consulta enviada! Te contactaremos pronto.')
-      setForm({ from_name:'', from_email:'', prefix:'+54', phone_num:'', barbershop:'', message:'' })
+      setForm({ from_name:'', from_email:'', prefix:'+39', phone_num:'', barbershop:'', interest:'', message:'' })
     } catch (err) {
       console.error(err)
       toast.error('Error al enviar. Intenta por WhatsApp.')
@@ -584,24 +1034,10 @@ export default function ContactSection() {
     }
   }
 
-  const Field = ({ label, name, type='text', required, placeholder, children }) => (
-    <div>
-      <label className="block text-xs tracking-[0.2em] uppercase text-cream/50 mb-2">
-        {label} {required && <span className="text-gold">*</span>}
-      </label>
-      {children || (
-        <input type={type} name={name} value={form[name]} onChange={handleChange}
-          placeholder={placeholder}
-          className="w-full px-4 py-3 text-sm"
-        />
-      )}
-      {errors[name] && <p className="text-red-400 text-xs mt-1">{errors[name]}</p>}
-    </div>
-  )
-
   return (
     <SectionWrapper id="contacto" className="py-28 bg-black-soft">
       <div className="max-w-7xl mx-auto px-6">
+
         <div className="text-center mb-16">
           <span className="text-gold text-xs tracking-[0.4em] uppercase font-body font-medium">Contacto</span>
           <h2 className="font-display text-4xl md:text-5xl font-bold text-cream mt-3 mb-4">
@@ -614,15 +1050,16 @@ export default function ContactSection() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 max-w-6xl mx-auto">
-          {/* Info */}
+
+          {/* Info lateral */}
           <div className="lg:col-span-2 space-y-8">
             <div>
               <h3 className="font-display text-2xl font-bold text-cream mb-6">Información de contacto</h3>
               <div className="space-y-5">
                 {[
                   { icon: FaMapMarkerAlt, text: siteData.address },
-                  { icon: FaPhone,        text: siteData.phone,   href: `tel:${siteData.phone}`        },
-                  { icon: FaEnvelope,     text: siteData.email,   href: `mailto:${siteData.email}`     },
+                  { icon: FaPhone,        text: siteData.phone,  href: `tel:${siteData.phone}`    },
+                  { icon: FaEnvelope,     text: siteData.email,  href: `mailto:${siteData.email}` },
                 ].map((item, i) => (
                   <div key={i} className="flex items-start gap-4">
                     <div className="w-9 h-9 bg-gold/10 flex items-center justify-center shrink-0">
@@ -637,7 +1074,6 @@ export default function ContactSection() {
               </div>
             </div>
 
-            {/* Social quick links */}
             <div>
               <h4 className="text-xs tracking-[0.3em] uppercase text-gold/60 mb-4">Redes sociales</h4>
               <div className="flex gap-4">
@@ -653,53 +1089,120 @@ export default function ContactSection() {
               </div>
             </div>
 
-            {/* Map placeholder */}
-            <div className="border border-gold/10 overflow-hidden">
-              <iframe
-                title="King Barbers Location"
-                width="100%" height="200"
-                style={{ border:0, filter:'grayscale(1) invert(0.85) brightness(0.6)' }}
-                loading="lazy"
-                src="https://www.google.com/maps/embed/v1/place?q=Av.+Corrientes+1234+Buenos+Aires&key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU3ao0"
-              />
+            <div className="border border-gold/10 p-6 bg-black-card">
+              <h4 className="text-gold text-xs tracking-[0.3em] uppercase mb-4">Al contactarnos recibirás</h4>
+              <ul className="space-y-3">
+                {[
+                  'Demo personalizada de la plataforma',
+                  'Asesoría gratuita de 30 minutos',
+                  'Propuesta adaptada a tu negocio',
+                  'Respuesta en menos de 24 horas',
+                ].map((item, i) => (
+                  <li key={i} className="flex items-center gap-3 text-cream/50 text-sm">
+                    <span className="w-1.5 h-1.5 bg-gold rounded-full shrink-0" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
 
-          {/* Form */}
-          <form ref={formRef} onSubmit={handleSubmit} noValidate className="lg:col-span-3 bg-black-card border border-white/5 p-8 space-y-6">
+          {/* Formulario */}
+          <form
+            ref={formRef}
+            onSubmit={handleSubmit}
+            noValidate
+            className="lg:col-span-3 bg-black-card border border-white/5 p-8 space-y-6"
+          >
+            {/* Nombre + Email */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <Field label="Nombre completo" name="from_name" required placeholder="Juan García" />
-              <Field label="Email" name="from_email" type="email" required placeholder="juan@barberia.com" />
+              <div>
+                <label className="block text-xs tracking-[0.2em] uppercase text-cream/50 mb-2">
+                  Nombre completo <span className="text-gold">*</span>
+                </label>
+                <input type="text" name="from_name" value={form.from_name}
+                  onChange={handleChange} placeholder="Marco Rossi"
+                  className="w-full px-4 py-3 text-sm" />
+                {errors.from_name && <p className="text-red-400 text-xs mt-1">{errors.from_name}</p>}
+              </div>
+              <div>
+                <label className="block text-xs tracking-[0.2em] uppercase text-cream/50 mb-2">
+                  Email <span className="text-gold">*</span>
+                </label>
+                <input type="email" name="from_email" value={form.from_email}
+                  onChange={handleChange} placeholder="marco@barberia.it"
+                  className="w-full px-4 py-3 text-sm" />
+                {errors.from_email && <p className="text-red-400 text-xs mt-1">{errors.from_email}</p>}
+              </div>
             </div>
 
-            {/* Phone with prefix */}
+            {/* ── Teléfono con selector compacto ── */}
             <div>
               <label className="block text-xs tracking-[0.2em] uppercase text-cream/50 mb-2">
                 Teléfono <span className="text-gold">*</span>
               </label>
-              <div className="flex gap-2">
-                <select name="prefix" value={form.prefix} onChange={handleChange}
-                  className="w-44 px-3 py-3 text-sm shrink-0">
-                  {PHONE_PREFIXES.map(p => (
-                    <option key={p.code} value={p.code}>{p.country} ({p.code})</option>
-                  ))}
-                </select>
-                <div className="flex-1">
-                  <input type="tel" name="phone_num" value={form.phone_num} onChange={handleChange}
-                    placeholder="11 4567-8900" className="w-full px-4 py-3 text-sm" />
-                </div>
+              <div className="flex gap-0">
+                <PhonePrefix
+                  value={form.prefix}
+                  onChange={v => setForm(p => ({ ...p, prefix: v }))}
+                />
+                <input
+                  type="tel"
+                  name="phone_num"
+                  value={form.phone_num}
+                  onChange={handleChange}
+                  placeholder="320 123 4567"
+                  className="flex-1 px-4 py-3 text-sm"
+                  style={{ borderRadius: '0 2px 2px 0', borderLeft: 'none' }}
+                />
               </div>
               {errors.phone_num && <p className="text-red-400 text-xs mt-1">{errors.phone_num}</p>}
             </div>
 
-            <Field label="Nombre de tu barbería" name="barbershop" placeholder="The Crown Barbershop (opcional)" />
+            {/* Barbería */}
+            <div>
+              <label className="block text-xs tracking-[0.2em] uppercase text-cream/50 mb-2">
+                Nombre de tu barbería
+              </label>
+              <input type="text" name="barbershop" value={form.barbershop}
+                onChange={handleChange} placeholder="Barbiere dal 1990 (opcional)"
+                className="w-full px-4 py-3 text-sm" />
+            </div>
 
+            {/* ── Selector de interés ── */}
+            <div>
+              <label className="block text-xs tracking-[0.2em] uppercase text-cream/50 mb-3">
+                ¿Qué estás buscando? <span className="text-gold">*</span>
+              </label>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                {INTEREST_OPTIONS.map(opt => (
+                  <button
+                    key={opt.value}
+                    type="button"
+                    onClick={() => {
+                      setForm(p => ({ ...p, interest: opt.value }))
+                      if (errors.interest) setErrors(p => ({ ...p, interest: '' }))
+                    }}
+                    className={`text-left px-4 py-3 text-xs border transition-all
+                      ${form.interest === opt.value
+                        ? 'border-gold bg-gold/10 text-gold'
+                        : 'border-white/5 bg-black text-cream/50 hover:border-gold/30 hover:text-cream/80'}`}
+                  >
+                    {form.interest === opt.value && <span className="mr-1.5">✓</span>}
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
+              {errors.interest && <p className="text-red-400 text-xs mt-2">{errors.interest}</p>}
+            </div>
+
+            {/* Mensaje */}
             <div>
               <label className="block text-xs tracking-[0.2em] uppercase text-cream/50 mb-2">
                 Mensaje <span className="text-gold">*</span>
               </label>
               <textarea name="message" value={form.message} onChange={handleChange}
-                rows={5} placeholder="Cuéntanos sobre tu barbería y lo que necesitas..."
+                rows={4} placeholder="Cuéntanos sobre tu barbería y lo que necesitas..."
                 className="w-full px-4 py-3 text-sm resize-none" />
               {errors.message && <p className="text-red-400 text-xs mt-1">{errors.message}</p>}
             </div>
@@ -910,28 +1413,35 @@ import { useSite } from '../../context/SiteContext'
 
 export default function PlansSection() {
   const { siteData } = useSite()
+  const plans = siteData.plans || []
 
   return (
     <SectionWrapper id="planes" className="py-28 bg-black-soft">
       <div className="max-w-7xl mx-auto px-6">
         <div className="text-center mb-20">
-          <span className="text-gold text-xs tracking-[0.4em] uppercase font-body font-medium">Planes & Precios</span>
+          <span className="text-gold text-xs tracking-[0.4em] uppercase font-body font-medium">
+            Planes & Precios
+          </span>
           <h2 className="font-display text-4xl md:text-5xl font-bold text-cream mt-3 mb-4">
             Elige el plan ideal para tu negocio
           </h2>
           <div className="section-divider" />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-          {siteData.plans.map(plan => (
-            <div key={plan.id}
+        <div className={`grid gap-8 max-w-5xl mx-auto
+          ${plans.length === 1 ? 'grid-cols-1 max-w-sm' : ''}
+          ${plans.length === 2 ? 'grid-cols-1 md:grid-cols-2' : ''}
+          ${plans.length >= 3 ? 'grid-cols-1 md:grid-cols-3' : ''}`}>
+          {plans.map((plan) => (
+            <div
+              key={plan.id}
               className={`relative p-8 border transition-all duration-300
                 ${plan.highlight
                   ? 'bg-gold/5 border-gold shadow-[0_0_60px_rgba(201,168,76,0.15)] scale-105'
-                  : 'bg-black-card border-white/5 hover:border-gold/30'}`}>
-              
+                  : 'bg-black-card border-white/5 hover:border-gold/30'}`}
+            >
               {plan.highlight && (
-                <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-gold text-black text-[10px] tracking-[0.2em] uppercase font-bold px-4 py-1.5">
+                <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-gold text-black text-[10px] tracking-[0.2em] uppercase font-bold px-4 py-1.5 whitespace-nowrap">
                   Más Popular
                 </div>
               )}
@@ -945,11 +1455,13 @@ export default function PlansSection() {
                 <span className={`font-display text-5xl font-black ${plan.highlight ? 'text-gold' : 'text-cream'}`}>
                   {plan.price}
                 </span>
-                <span className="text-cream/40 text-sm mb-2">{plan.period}</span>
+                {plan.period && (
+                  <span className="text-cream/40 text-sm mb-2">{plan.period}</span>
+                )}
               </div>
 
               <ul className="space-y-3 mb-8">
-                {plan.features.map((f, i) => (
+                {(plan.features || []).map((f, i) => (
                   <li key={i} className="flex items-center gap-3 text-sm text-cream/70">
                     <FaCheck className="text-gold shrink-0" size={11} />
                     {f}
@@ -958,9 +1470,10 @@ export default function PlansSection() {
               </ul>
 
               <button
-                onClick={() => document.querySelector('#contacto')?.scrollIntoView({ behavior:'smooth' })}
+                onClick={() => document.querySelector('#contacto')?.scrollIntoView({ behavior: 'smooth' })}
                 className={`w-full py-3 text-xs tracking-widest uppercase font-semibold transition-all
-                  ${plan.highlight ? 'btn-gold' : 'btn-outline-gold'}`}>
+                  ${plan.highlight ? 'btn-gold' : 'btn-outline-gold'}`}
+              >
                 Empezar ahora
               </button>
             </div>
@@ -1364,158 +1877,608 @@ ReactDOM.createRoot(document.getElementById('root')).render(
 </file>
 
 <file path="src/pages/Admin.jsx">
-import React, { useState } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import toast from 'react-hot-toast'
-import { FaSave, FaArrowLeft, FaImage, FaLink, FaInfo, FaChartLine } from 'react-icons/fa'
+import { signInWithEmailAndPassword, signOut, onAuthStateChanged } from 'firebase/auth'
+import { ref as storageRef, uploadBytesResumable, getDownloadURL } from 'firebase/storage'
+import {
+  FaSave, FaArrowLeft, FaImage, FaLink, FaInfo, FaChartLine,
+  FaCrown, FaEye, FaEyeSlash, FaTag, FaPlus, FaTrash,
+  FaCheck, FaUpload, FaSpinner, FaTimes, FaGlobe, FaBars,
+} from 'react-icons/fa'
+import { auth, storage } from '../firebase'
 import { useSite } from '../context/SiteContext'
+import { useLang } from '../context/LangContext'
 
 const TABS = [
-  { id:'general',   label:'General',   icon: FaInfo      },
-  { id:'contact',   label:'Contacto',  icon: FaLink      },
-  { id:'social',    label:'Redes',     icon: FaLink      },
-  { id:'images',    label:'Imágenes',  icon: FaImage     },
-  { id:'stats',     label:'Estadísticas', icon: FaChartLine },
+  { id: 'general', label: 'General',       icon: FaInfo      },
+  { id: 'contact', label: 'Contacto',      icon: FaLink      },
+  { id: 'social',  label: 'Redes',         icon: FaLink      },
+  { id: 'images',  label: 'Imágenes',      icon: FaImage     },
+  { id: 'stats',   label: 'Estadísticas',  icon: FaChartLine },
+  { id: 'plans',   label: 'Planes',        icon: FaTag       },
+  { id: 'lang',    label: 'Idioma',        icon: FaGlobe     },
 ]
 
+const FIREBASE_ERRORS = {
+  'auth/user-not-found':         'No existe una cuenta con este email',
+  'auth/wrong-password':         'Contraseña incorrecta',
+  'auth/invalid-email':          'Email inválido',
+  'auth/too-many-requests':      'Demasiados intentos. Espera unos minutos',
+  'auth/invalid-credential':     'Email o contraseña incorrectos',
+  'auth/network-request-failed': 'Error de red. Revisa tu conexión',
+}
+
+// ─── Login ───────────────────────────────────────────────────────
+function LoginScreen() {
+  const [email,    setEmail]    = useState('')
+  const [pass,     setPass]     = useState('')
+  const [showPass, setShowPass] = useState(false)
+  const [error,    setError]    = useState('')
+  const [loading,  setLoading]  = useState(false)
+
+  const handleSubmit = async e => {
+    e.preventDefault()
+    setError('')
+    setLoading(true)
+    try {
+      await signInWithEmailAndPassword(auth, email, pass)
+    } catch (err) {
+      setError(FIREBASE_ERRORS[err.code] || `Error: ${err.code}`)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  return (
+    <div className="min-h-screen bg-black flex items-center justify-center px-6">
+      <div className="w-full max-w-md">
+        <div className="text-center mb-10">
+          <div className="text-5xl mb-4">👑</div>
+          <h1 className="font-display text-3xl font-bold text-cream">King Barber's</h1>
+          <p className="text-gold/60 text-xs tracking-[0.3em] uppercase mt-1">Panel de Administración</p>
+        </div>
+
+        <div className="bg-black-card border border-white/5 p-8">
+          <h2 className="font-display text-xl font-semibold text-cream mb-6">Iniciar sesión</h2>
+          <form onSubmit={handleSubmit} className="space-y-5">
+            <div>
+              <label className="block text-xs tracking-[0.2em] uppercase text-cream/50 mb-2">Email</label>
+              <input type="email" value={email} onChange={e => setEmail(e.target.value)}
+                placeholder="admin@kingbarbers.com" autoComplete="email" required
+                className="w-full px-4 py-3 text-sm" />
+            </div>
+            <div>
+              <label className="block text-xs tracking-[0.2em] uppercase text-cream/50 mb-2">Contraseña</label>
+              <div className="relative">
+                <input type={showPass ? 'text' : 'password'} value={pass}
+                  onChange={e => setPass(e.target.value)}
+                  placeholder="••••••••" autoComplete="current-password" required
+                  className="w-full px-4 py-3 pr-12 text-sm" />
+                <button type="button" onClick={() => setShowPass(p => !p)}
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-cream/30 hover:text-gold transition-colors">
+                  {showPass ? <FaEyeSlash size={14} /> : <FaEye size={14} />}
+                </button>
+              </div>
+            </div>
+            {error && (
+              <div className="bg-red-500/10 border border-red-500/20 px-4 py-3 text-red-400 text-sm">{error}</div>
+            )}
+            <button type="submit" disabled={loading}
+              className="btn-gold w-full flex items-center justify-center gap-2 disabled:opacity-50">
+              {loading
+                ? <><span className="w-4 h-4 border-2 border-black/30 border-t-black rounded-full animate-spin" /> Verificando...</>
+                : <><FaCrown size={12} /> Entrar al panel</>}
+            </button>
+          </form>
+          <p className="text-cream/20 text-xs text-center mt-6">Acceso restringido — solo personal autorizado</p>
+        </div>
+
+        <div className="text-center mt-6">
+          <Link to="/" className="text-cream/30 text-xs hover:text-gold transition-colors tracking-widest uppercase">
+            ← Volver al sitio
+          </Link>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+// ─── Input ───────────────────────────────────────────────────────
+function InputField({ label, value, onChange, type = 'text', help, placeholder }) {
+  return (
+    <div>
+      <label className="block text-xs tracking-[0.2em] uppercase text-cream/50 mb-2">{label}</label>
+      <input type={type} value={value || ''} onChange={e => onChange(e.target.value)}
+        placeholder={placeholder} className="w-full px-4 py-3 text-sm" />
+      {help && <p className="text-cream/30 text-xs mt-1">{help}</p>}
+    </div>
+  )
+}
+
+// ─── Image uploader ──────────────────────────────────────────────
+function ImageUploader({ label, value, onChange, storagePath }) {
+  const inputRef       = useRef(null)
+  const [progress, setProgress] = useState(null)
+  const [dragging, setDragging] = useState(false)
+
+  const uploadFile = file => {
+    if (!file?.type.startsWith('image/')) { toast.error('Solo imágenes'); return }
+    if (file.size > 5 * 1024 * 1024)     { toast.error('Máx. 5MB'); return }
+    const ext  = file.name.split('.').pop()
+    const name = `${storagePath}_${Date.now()}.${ext}`
+    const sRef = storageRef(storage, `site-images/${name}`)
+    const task = uploadBytesResumable(sRef, file)
+    task.on('state_changed',
+      s => setProgress(Math.round((s.bytesTransferred / s.totalBytes) * 100)),
+      e => { toast.error('Error al subir'); setProgress(null) },
+      async () => { onChange(await getDownloadURL(task.snapshot.ref)); setProgress(null); toast.success('Imagen subida') }
+    )
+  }
+
+  return (
+    <div>
+      <label className="block text-xs tracking-[0.2em] uppercase text-cream/50 mb-2">{label}</label>
+      {value && (
+        <div className="relative mb-3 group">
+          <img src={value} alt={label} className="w-full h-36 object-cover border border-white/5" />
+          <button onClick={() => onChange('')}
+            className="absolute top-2 right-2 bg-black/80 text-cream/50 hover:text-red-400 p-1.5 opacity-0 group-hover:opacity-100 transition-all">
+            <FaTimes size={12} />
+          </button>
+        </div>
+      )}
+      <div
+        onDragOver={e => { e.preventDefault(); setDragging(true) }}
+        onDragLeave={() => setDragging(false)}
+        onDrop={e => { e.preventDefault(); setDragging(false); uploadFile(e.dataTransfer.files[0]) }}
+        onClick={() => inputRef.current?.click()}
+        className={`border-2 border-dashed px-4 py-5 text-center cursor-pointer transition-all
+          ${dragging ? 'border-gold bg-gold/5' : 'border-white/10 hover:border-gold/40'}`}
+      >
+        {progress !== null ? (
+          <div className="space-y-2">
+            <FaSpinner className="text-gold animate-spin mx-auto" size={18} />
+            <div className="w-full bg-white/10 h-1">
+              <div className="bg-gold h-1 transition-all" style={{ width: `${progress}%` }} />
+            </div>
+            <p className="text-cream/40 text-xs">{progress}%</p>
+          </div>
+        ) : (
+          <>
+            <FaUpload className="text-cream/20 mx-auto mb-2" size={18} />
+            <p className="text-cream/40 text-xs">Arrastra o haz clic para subir</p>
+            <p className="text-cream/20 text-xs mt-1">JPG, PNG, WEBP — máx. 5MB</p>
+          </>
+        )}
+        <input ref={inputRef} type="file" accept="image/*" onChange={e => uploadFile(e.target.files[0])} className="hidden" />
+      </div>
+      <input type="url" value={value || ''} onChange={e => onChange(e.target.value)}
+        placeholder="O pega una URL..." className="w-full px-3 py-2 text-xs mt-2" />
+    </div>
+  )
+}
+
+// ─── Gallery uploader ────────────────────────────────────────────
+function GalleryUploader({ gallery, onChange }) {
+  const inputRef       = useRef(null)
+  const [uploading, setUploading] = useState(false)
+
+  const uploadMultiple = async files => {
+    setUploading(true)
+    const urls = []
+    for (const file of Array.from(files)) {
+      if (!file.type.startsWith('image/') || file.size > 5 * 1024 * 1024) continue
+      const ext  = file.name.split('.').pop()
+      const name = `gallery_${Date.now()}_${Math.random().toString(36).slice(2)}.${ext}`
+      const sRef = storageRef(storage, `site-images/${name}`)
+      await new Promise((res, rej) => {
+        const task = uploadBytesResumable(sRef, file)
+        task.on('state_changed', null, rej, async () => {
+          urls.push(await getDownloadURL(task.snapshot.ref)); res()
+        })
+      })
+    }
+    onChange([...gallery, ...urls])
+    setUploading(false)
+    toast.success(`${urls.length} imagen${urls.length > 1 ? 'es' : ''} subida${urls.length > 1 ? 's' : ''}`)
+  }
+
+  return (
+    <div>
+      <label className="block text-xs tracking-[0.2em] uppercase text-cream/50 mb-3">
+        Galería ({gallery.length} imágenes)
+      </label>
+      <div className="grid grid-cols-3 gap-2 mb-3">
+        {gallery.map((url, i) => (
+          <div key={i} className="relative group aspect-square">
+            <img src={url} alt="" className="w-full h-full object-cover border border-white/5" />
+            <button onClick={() => onChange(gallery.filter((_, j) => j !== i))}
+              className="absolute top-1 right-1 bg-black/80 text-red-400 p-1 opacity-0 group-hover:opacity-100 transition-all">
+              <FaTrash size={9} />
+            </button>
+          </div>
+        ))}
+        <div onClick={() => inputRef.current?.click()}
+          className="aspect-square border-2 border-dashed border-white/10 hover:border-gold/40 flex flex-col items-center justify-center cursor-pointer transition-all">
+          {uploading ? <FaSpinner className="text-gold animate-spin" size={18} /> : <FaPlus className="text-cream/20" size={18} />}
+        </div>
+      </div>
+      <input ref={inputRef} type="file" accept="image/*" multiple
+        onChange={e => uploadMultiple(e.target.files)} className="hidden" />
+      <div className="flex gap-2">
+        <input type="url" placeholder="O pega una URL para añadir..."
+          className="flex-1 px-3 py-2 text-xs"
+          onKeyDown={e => { if (e.key === 'Enter' && e.target.value) { onChange([...gallery, e.target.value]); e.target.value = '' } }} />
+        <button type="button" className="btn-outline-gold text-xs py-2 px-3"
+          onClick={e => { const i = e.target.previousSibling; if (i.value) { onChange([...gallery, i.value]); i.value = '' } }}>
+          + URL
+        </button>
+      </div>
+    </div>
+  )
+}
+
+// ─── Lang tab ────────────────────────────────────────────────────
+function LangTab() {
+  const { lang, switchLang } = useLang()
+  const OPTIONS = [
+    { code: 'it', flag: '🇮🇹', name: 'Italiano', desc: 'Tutto il sito verrà mostrato in italiano' },
+    { code: 'es', flag: '🇪🇸', name: 'Español',  desc: 'Todo el sitio se mostrará en español'    },
+  ]
+  return (
+    <>
+      <h2 className="font-display text-xl font-bold text-cream mb-2">Idioma del sitio</h2>
+      <p className="text-cream/40 text-sm mb-6">Se guarda automáticamente en Firebase.</p>
+      <div className="space-y-3">
+        {OPTIONS.map(opt => (
+          <button key={opt.code} type="button" onClick={() => switchLang(opt.code)}
+            className={`w-full flex items-center gap-4 p-4 border text-left transition-all
+              ${lang === opt.code ? 'border-gold bg-gold/5' : 'border-white/5 bg-black-card hover:border-gold/30'}`}>
+            <span className="text-3xl shrink-0">{opt.flag}</span>
+            <div className="flex-1">
+              <p className={`font-display font-bold ${lang === opt.code ? 'text-gold' : 'text-cream'}`}>{opt.name}</p>
+              <p className="text-cream/40 text-xs mt-0.5">{opt.desc}</p>
+            </div>
+            <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0
+              ${lang === opt.code ? 'border-gold bg-gold' : 'border-white/20'}`}>
+              {lang === opt.code && <FaCheck size={9} className="text-black" />}
+            </div>
+          </button>
+        ))}
+      </div>
+      <div className="mt-6 p-4 border border-white/5 bg-black-card">
+        <p className="text-xs tracking-[0.2em] uppercase text-gold/60 mb-3">Vista previa activa</p>
+        <div className="space-y-1.5 text-sm text-cream/50">
+          {lang === 'it' ? (
+            <>
+              <p>Nav → <span className="text-cream">Home · Servizi · Piani · Chi siamo</span></p>
+              <p>Hero → <span className="text-cream">"Richiedi una Demo"</span></p>
+              <p>Form → <span className="text-cream">"Invia richiesta"</span></p>
+            </>
+          ) : (
+            <>
+              <p>Nav → <span className="text-cream">Inicio · Servicios · Planes · Nosotros</span></p>
+              <p>Hero → <span className="text-cream">"Solicitar Demo"</span></p>
+              <p>Form → <span className="text-cream">"Enviar consulta"</span></p>
+            </>
+          )}
+        </div>
+      </div>
+    </>
+  )
+}
+
+// ─── Plan editor ─────────────────────────────────────────────────
+function PlanEditor({ plan, index, onChange, onDelete, total }) {
+  const set           = (f, v) => onChange(index, { ...plan, [f]: v })
+  const addFeature    = ()     => onChange(index, { ...plan, features: [...(plan.features || []), ''] })
+  const updateFeature = (fi, v) => { const u = [...plan.features]; u[fi] = v; onChange(index, { ...plan, features: u }) }
+  const removeFeature = fi     => onChange(index, { ...plan, features: plan.features.filter((_, i) => i !== fi) })
+
+  return (
+    <div className={`border p-5 mb-4 ${plan.highlight ? 'border-gold/40 bg-gold/5' : 'border-white/5 bg-black-card'}`}>
+      <div className="flex items-center justify-between mb-4">
+        <div className="flex items-center gap-3">
+          <span className="text-gold font-display font-bold">{plan.name || `Plan ${index + 1}`}</span>
+          {plan.highlight && <span className="bg-gold text-black text-[9px] tracking-widest uppercase font-bold px-2 py-0.5">Popular</span>}
+        </div>
+        {total > 1 && (
+          <button onClick={() => onDelete(index)} className="text-cream/20 hover:text-red-400 transition-colors p-1">
+            <FaTrash size={12} />
+          </button>
+        )}
+      </div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+        <InputField label="Nombre"  value={plan.name}   onChange={v => set('name', v)}   placeholder="Pro" />
+        <InputField label="Precio"  value={plan.price}  onChange={v => set('price', v)}  placeholder="$79" />
+        <InputField label="Período" value={plan.period} onChange={v => set('period', v)} placeholder="/mes" />
+        <div>
+          <label className="block text-xs tracking-[0.2em] uppercase text-cream/50 mb-2">Descripción</label>
+          <input value={plan.desc || ''} onChange={e => set('desc', e.target.value)}
+            className="w-full px-4 py-3 text-sm" placeholder="Ideal para barberías en crecimiento" />
+        </div>
+      </div>
+      <div className="flex items-center gap-3 mb-4">
+        <button onClick={() => set('highlight', !plan.highlight)}
+          className={`w-10 h-5 rounded-full transition-all relative shrink-0 ${plan.highlight ? 'bg-gold' : 'bg-white/10'}`}>
+          <span className={`absolute top-0.5 w-4 h-4 rounded-full bg-white transition-all ${plan.highlight ? 'left-5' : 'left-0.5'}`} />
+        </button>
+        <span className="text-cream/50 text-sm">Marcar como "Más Popular"</span>
+      </div>
+      <div>
+        <label className="block text-xs tracking-[0.2em] uppercase text-cream/50 mb-2">Características</label>
+        <div className="space-y-2 mb-2">
+          {(plan.features || []).map((feat, fi) => (
+            <div key={fi} className="flex items-center gap-2">
+              <FaCheck className="text-gold shrink-0" size={10} />
+              <input value={feat} onChange={e => updateFeature(fi, e.target.value)}
+                className="flex-1 px-3 py-2 text-sm" placeholder="Ej: Reservas ilimitadas" />
+              <button onClick={() => removeFeature(fi)} className="text-cream/20 hover:text-red-400 p-1 shrink-0">
+                <FaTrash size={10} />
+              </button>
+            </div>
+          ))}
+        </div>
+        <button onClick={addFeature}
+          className="flex items-center gap-2 text-gold/60 hover:text-gold text-xs tracking-widest uppercase transition-colors">
+          <FaPlus size={10} /> Añadir
+        </button>
+      </div>
+    </div>
+  )
+}
+
+// ─── Admin principal ─────────────────────────────────────────────
 export default function Admin() {
   const { siteData, updateSiteData } = useSite()
-  const [tab,     setTab]     = useState('general')
-  const [local,   setLocal]   = useState(siteData)
-  const [saving,  setSaving]  = useState(false)
+  const [user,     setUser]     = useState(null)
+  const [checking, setChecking] = useState(true)
+  const [tab,      setTab]      = useState('general')
+  const [local,    setLocal]    = useState(siteData)
+  const [saving,   setSaving]   = useState(false)
+  // Sidebar móvil
+  const [sideOpen, setSideOpen] = useState(false)
+
+  useEffect(() => {
+    const unsub = onAuthStateChanged(auth, u => { setUser(u); setChecking(false) })
+    return () => unsub()
+  }, [])
+
+  useEffect(() => { setLocal(siteData) }, [siteData])
+
+  if (checking) {
+    return (
+      <div className="min-h-screen bg-black flex items-center justify-center">
+        <div className="flex flex-col items-center gap-4">
+          <span className="text-4xl">👑</span>
+          <div className="w-6 h-6 border-2 border-gold/30 border-t-gold rounded-full animate-spin" />
+          <p className="text-cream/30 text-xs tracking-widest uppercase">Verificando...</p>
+        </div>
+      </div>
+    )
+  }
+
+  if (!user) return <LoginScreen />
 
   const set = (field, val) => setLocal(p => ({ ...p, [field]: val }))
 
   const save = async () => {
     setSaving(true)
-    try {
-      await updateSiteData(local)
-      toast.success('Cambios guardados correctamente')
-    } catch {
-      toast.error('Error al guardar')
-    } finally {
-      setSaving(false)
-    }
+    try { await updateSiteData(local); toast.success('Guardado') }
+    catch { toast.error('Error al guardar') }
+    finally { setSaving(false) }
   }
 
-  const InputField = ({ label, field, type='text', help }) => (
-    <div>
-      <label className="block text-xs tracking-[0.2em] uppercase text-cream/50 mb-2">{label}</label>
-      <input type={type} value={local[field] || ''} onChange={e => set(field, e.target.value)}
-        className="w-full px-4 py-3 text-sm" />
-      {help && <p className="text-cream/30 text-xs mt-1">{help}</p>}
-    </div>
-  )
+  const handlePlanChange = (i, p) => { const pl = [...local.plans]; pl[i] = p; set('plans', pl) }
+  const handlePlanDelete = i      => set('plans', local.plans.filter((_, j) => j !== i))
+  const handlePlanAdd    = ()     => set('plans', [...local.plans, {
+    id: Date.now(), name: 'Nuevo Plan', price: '$0', period: '/mes',
+    desc: 'Descripción', features: ['Característica 1'], highlight: false,
+  }])
+
+  const activeTab = TABS.find(t => t.id === tab)
 
   return (
-    <div className="min-h-screen bg-black">
-      {/* Top bar */}
-      <header className="bg-black-soft border-b border-gold/10 px-6 py-4 flex items-center justify-between">
-        <div className="flex items-center gap-4">
-          <Link to="/" className="text-cream/40 hover:text-gold transition-colors">
+    <div className="min-h-screen bg-black flex flex-col">
+
+      {/* ── Top bar ── */}
+      <header className="bg-black-soft border-b border-gold/10 px-4 py-3 flex items-center justify-between shrink-0 z-40">
+        <div className="flex items-center gap-3">
+          {/* Hamburger en móvil */}
+          <button
+            onClick={() => setSideOpen(p => !p)}
+            className="lg:hidden text-cream/50 hover:text-gold transition-colors p-1 mr-1"
+          >
+            {sideOpen ? <FaTimes size={18} /> : <FaBars size={18} />}
+          </button>
+
+          <Link to="/" className="text-cream/40 hover:text-gold transition-colors hidden sm:block">
             <FaArrowLeft size={14} />
           </Link>
-          <div>
-            <div className="font-display font-bold text-cream">Panel de Administración</div>
-            <div className="text-cream/30 text-xs tracking-widest">King Barber's</div>
+
+          <div className="min-w-0">
+            <div className="font-display font-bold text-cream text-sm sm:text-base leading-tight">
+              Panel Admin
+            </div>
+            {/* Email oculto en móvil pequeño */}
+            <div className="text-cream/30 text-xs tracking-wide truncate max-w-[160px] sm:max-w-xs hidden sm:block">
+              {user.email}
+            </div>
           </div>
         </div>
-        <button onClick={save} disabled={saving}
-          className="btn-gold flex items-center gap-2 text-xs py-2 px-5 disabled:opacity-50">
-          <FaSave size={12} /> {saving ? 'Guardando...' : 'Guardar cambios'}
-        </button>
+
+        <div className="flex items-center gap-2">
+          <button
+            onClick={() => { signOut(auth); toast.success('Sesión cerrada') }}
+            className="text-cream/30 hover:text-gold text-xs tracking-widest uppercase transition-colors px-2 py-1.5 hidden sm:block"
+          >
+            Salir
+          </button>
+          <button
+            onClick={() => { signOut(auth); toast.success('Sesión cerrada') }}
+            className="text-cream/30 hover:text-gold transition-colors p-2 sm:hidden"
+            title="Cerrar sesión"
+          >
+            <FaTimes size={16} />
+          </button>
+          <button onClick={save} disabled={saving}
+            className="btn-gold flex items-center gap-2 text-xs py-2 px-3 sm:px-5 disabled:opacity-50">
+            <FaSave size={12} />
+            <span className="hidden sm:inline">{saving ? 'Guardando...' : 'Guardar'}</span>
+          </button>
+        </div>
       </header>
 
-      <div className="flex h-[calc(100vh-65px)]">
-        {/* Sidebar */}
-        <aside className="w-56 bg-black-soft border-r border-gold/10 p-4 shrink-0">
+      <div className="flex flex-1 overflow-hidden relative">
+
+        {/* ── Overlay móvil ── */}
+        {sideOpen && (
+          <div
+            className="fixed inset-0 bg-black/60 z-30 lg:hidden"
+            onClick={() => setSideOpen(false)}
+          />
+        )}
+
+        {/* ── Sidebar ── */}
+        <aside className={`
+          fixed lg:relative top-0 left-0 h-full z-40
+          w-56 bg-black-soft border-r border-gold/10 p-4 shrink-0
+          flex flex-col
+          transition-transform duration-300 ease-in-out
+          lg:translate-x-0 lg:h-auto lg:top-auto
+          ${sideOpen ? 'translate-x-0' : '-translate-x-full'}
+        `}
+          style={{ paddingTop: sideOpen ? '4.5rem' : undefined }}
+        >
+          {/* Logo en sidebar móvil */}
+          <div className="lg:hidden mb-4 pb-4 border-b border-white/5">
+            <div className="flex items-center gap-2">
+              <span>👑</span>
+              <span className="font-display font-bold text-cream text-sm">King Barber's</span>
+            </div>
+            <p className="text-cream/30 text-xs mt-1 truncate">{user.email}</p>
+          </div>
+
           <nav className="space-y-1">
             {TABS.map(t => (
-              <button key={t.id} onClick={() => setTab(t.id)}
-                className={`w-full flex items-center gap-3 px-4 py-3 text-sm transition-all rounded-none
-                  ${tab === t.id ? 'bg-gold/10 text-gold border-l-2 border-gold' : 'text-cream/50 hover:text-cream hover:bg-white/5'}`}>
+              <button
+                key={t.id}
+                onClick={() => { setTab(t.id); setSideOpen(false) }}
+                className={`w-full flex items-center gap-3 px-4 py-3 text-sm transition-all
+                  ${tab === t.id
+                    ? 'bg-gold/10 text-gold border-l-2 border-gold'
+                    : 'text-cream/50 hover:text-cream hover:bg-white/5 border-l-2 border-transparent'}`}
+              >
                 <t.icon size={13} /> {t.label}
               </button>
             ))}
           </nav>
         </aside>
 
-        {/* Content */}
-        <main className="flex-1 overflow-y-auto p-8">
-          <div className="max-w-2xl space-y-6">
+        {/* ── Contenido principal ── */}
+        <main className="flex-1 overflow-y-auto">
+          {/* Tab activo visible en móvil */}
+          <div className="lg:hidden px-4 py-3 border-b border-white/5 bg-black-soft flex items-center gap-2">
+            {activeTab && <activeTab.icon size={13} className="text-gold" />}
+            <span className="text-cream text-sm font-medium">{activeTab?.label}</span>
+          </div>
 
-            {tab === 'general' && <>
-              <h2 className="font-display text-xl font-bold text-cream mb-6">Información General</h2>
-              <InputField label="Nombre del sitio"  field="name"        />
-              <InputField label="Tagline"            field="tagline"     />
-              <div>
-                <label className="block text-xs tracking-[0.2em] uppercase text-cream/50 mb-2">Descripción</label>
-                <textarea value={local.description || ''} onChange={e => set('description', e.target.value)}
-                  rows={4} className="w-full px-4 py-3 text-sm resize-none" />
-              </div>
-              <div>
-                <label className="block text-xs tracking-[0.2em] uppercase text-cream/50 mb-2">Texto "Sobre Nosotros"</label>
-                <textarea value={local.aboutText || ''} onChange={e => set('aboutText', e.target.value)}
-                  rows={5} className="w-full px-4 py-3 text-sm resize-none" />
-              </div>
-            </>}
+          <div className="p-4 sm:p-8">
+            <div className="max-w-2xl mx-auto space-y-6">
 
-            {tab === 'contact' && <>
-              <h2 className="font-display text-xl font-bold text-cream mb-6">Datos de Contacto</h2>
-              <InputField label="Dirección"  field="address"   />
-              <InputField label="Teléfono"   field="phone"     />
-              <InputField label="WhatsApp (sin +, con código de país)" field="whatsapp" help="Ej: 5491145678900" />
-              <InputField label="Email"      field="email"     type="email" />
-            </>}
-
-            {tab === 'social' && <>
-              <h2 className="font-display text-xl font-bold text-cream mb-6">Redes Sociales</h2>
-              {['instagram','facebook','twitter','youtube','tiktok'].map(n => (
-                <InputField key={n} label={n.charAt(0).toUpperCase()+n.slice(1)} field={n} />
-              ))}
-            </>}
-
-            {tab === 'images' && <>
-              <h2 className="font-display text-xl font-bold text-cream mb-6">URLs de Imágenes</h2>
-              <p className="text-cream/40 text-sm mb-6">Ingresa URLs públicas de imágenes (Unsplash, Cloudinary, etc.)</p>
-              <InputField label="Hero — Imagen principal" field="heroImage"  />
-              <InputField label="Hero — Imagen secundaria" field="heroImage2" />
-              <InputField label="Sobre nosotros"           field="aboutImage" />
-
-              <div className="mt-6">
-                <label className="block text-xs tracking-[0.2em] uppercase text-cream/50 mb-3">Galería (6 URLs, una por línea)</label>
-                <textarea
-                  value={(local.gallery || []).join('\n')}
-                  onChange={e => set('gallery', e.target.value.split('\n').filter(Boolean))}
-                  rows={7} className="w-full px-4 py-3 text-sm resize-none font-mono text-xs"
-                  placeholder="https://images.unsplash.com/..." />
-              </div>
-            </>}
-
-            {tab === 'stats' && <>
-              <h2 className="font-display text-xl font-bold text-cream mb-6">Estadísticas del Hero</h2>
-              {(local.stats || []).map((stat, i) => (
-                <div key={i} className="grid grid-cols-2 gap-4 p-4 border border-white/5 bg-black-card mb-3">
-                  <div>
-                    <label className="block text-xs tracking-[0.2em] uppercase text-cream/50 mb-2">Valor</label>
-                    <input value={stat.value} onChange={e => {
-                      const updated = [...local.stats]
-                      updated[i] = { ...updated[i], value: e.target.value }
-                      set('stats', updated)
-                    }} className="w-full px-4 py-3 text-sm" />
-                  </div>
-                  <div>
-                    <label className="block text-xs tracking-[0.2em] uppercase text-cream/50 mb-2">Etiqueta</label>
-                    <input value={stat.label} onChange={e => {
-                      const updated = [...local.stats]
-                      updated[i] = { ...updated[i], label: e.target.value }
-                      set('stats', updated)
-                    }} className="w-full px-4 py-3 text-sm" />
-                  </div>
+              {tab === 'general' && <>
+                <h2 className="font-display text-xl font-bold text-cream mb-6">Información General</h2>
+                <InputField label="Nombre del sitio" value={local.name}        onChange={v => set('name', v)} />
+                <InputField label="Tagline"           value={local.tagline}     onChange={v => set('tagline', v)} />
+                <div>
+                  <label className="block text-xs tracking-[0.2em] uppercase text-cream/50 mb-2">Descripción</label>
+                  <textarea value={local.description || ''} onChange={e => set('description', e.target.value)}
+                    rows={4} className="w-full px-4 py-3 text-sm resize-none" />
                 </div>
-              ))}
-            </>}
+                <div>
+                  <label className="block text-xs tracking-[0.2em] uppercase text-cream/50 mb-2">Texto "Sobre Nosotros"</label>
+                  <textarea value={local.aboutText || ''} onChange={e => set('aboutText', e.target.value)}
+                    rows={5} className="w-full px-4 py-3 text-sm resize-none" />
+                </div>
+              </>}
 
+              {tab === 'contact' && <>
+                <h2 className="font-display text-xl font-bold text-cream mb-6">Datos de Contacto</h2>
+                <InputField label="Dirección" value={local.address}  onChange={v => set('address', v)} />
+                <InputField label="Teléfono"  value={local.phone}    onChange={v => set('phone', v)} />
+                <InputField label="WhatsApp"  value={local.whatsapp} onChange={v => set('whatsapp', v)}
+                  help="Sin + y con código de país. Ej: 393317227085" />
+                <InputField label="Email" value={local.email} onChange={v => set('email', v)} type="email" />
+              </>}
+
+              {tab === 'social' && <>
+                <h2 className="font-display text-xl font-bold text-cream mb-6">Redes Sociales</h2>
+                {['instagram', 'facebook', 'twitter', 'youtube', 'tiktok'].map(n => (
+                  <InputField key={n} label={n.charAt(0).toUpperCase() + n.slice(1)}
+                    value={local[n]} onChange={v => set(n, v)}
+                    placeholder={`https://${n}.com/tu_usuario`} />
+                ))}
+              </>}
+
+              {tab === 'images' && <>
+                <h2 className="font-display text-xl font-bold text-cream mb-2">Imágenes</h2>
+                <p className="text-cream/40 text-sm mb-6">Sube desde tu dispositivo o pega una URL externa.</p>
+                <ImageUploader label="Hero — Imagen principal"  value={local.heroImage}  onChange={v => set('heroImage', v)}  storagePath="hero_main" />
+                <div className="border-t border-white/5 pt-6">
+                  <ImageUploader label="Hero — Imagen secundaria" value={local.heroImage2} onChange={v => set('heroImage2', v)} storagePath="hero_secondary" />
+                </div>
+                <div className="border-t border-white/5 pt-6">
+                  <ImageUploader label="Imagen 'Sobre Nosotros'"  value={local.aboutImage} onChange={v => set('aboutImage', v)} storagePath="about" />
+                </div>
+                <div className="border-t border-white/5 pt-6">
+                  <GalleryUploader gallery={local.gallery || []} onChange={v => set('gallery', v)} />
+                </div>
+              </>}
+
+              {tab === 'stats' && <>
+                <h2 className="font-display text-xl font-bold text-cream mb-6">Estadísticas</h2>
+                {(local.stats || []).map((stat, i) => (
+                  <div key={i} className="grid grid-cols-2 gap-3 p-4 border border-white/5 bg-black-card mb-3">
+                    <div>
+                      <label className="block text-xs tracking-[0.2em] uppercase text-cream/50 mb-2">Valor</label>
+                      <input value={stat.value} onChange={e => {
+                        const u = [...local.stats]; u[i] = { ...u[i], value: e.target.value }; set('stats', u)
+                      }} className="w-full px-4 py-3 text-sm" />
+                    </div>
+                    <div>
+                      <label className="block text-xs tracking-[0.2em] uppercase text-cream/50 mb-2">Etiqueta</label>
+                      <input value={stat.label} onChange={e => {
+                        const u = [...local.stats]; u[i] = { ...u[i], label: e.target.value }; set('stats', u)
+                      }} className="w-full px-4 py-3 text-sm" />
+                    </div>
+                  </div>
+                ))}
+              </>}
+
+              {tab === 'plans' && <>
+                <div className="flex items-center justify-between mb-6">
+                  <h2 className="font-display text-xl font-bold text-cream">Planes & Precios</h2>
+                  <button onClick={handlePlanAdd} className="btn-outline-gold flex items-center gap-2 text-xs py-2 px-3">
+                    <FaPlus size={10} /> Añadir
+                  </button>
+                </div>
+                {(local.plans || []).map((plan, i) => (
+                  <PlanEditor key={plan.id || i} plan={plan} index={i}
+                    onChange={handlePlanChange} onDelete={handlePlanDelete} total={local.plans.length} />
+                ))}
+                {(!local.plans || local.plans.length === 0) && (
+                  <div className="text-center py-12 border border-dashed border-white/10">
+                    <p className="text-cream/30 text-sm mb-4">No hay planes</p>
+                    <button onClick={handlePlanAdd} className="btn-gold text-xs py-2 px-5">Crear plan</button>
+                  </div>
+                )}
+              </>}
+
+              {tab === 'lang' && <LangTab />}
+
+            </div>
           </div>
         </main>
       </div>

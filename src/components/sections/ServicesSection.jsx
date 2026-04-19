@@ -1,40 +1,22 @@
 import React from 'react'
 import {
-  FaClock,
-  FaStore,
-  FaBell,
-  FaCreditCard,
-  FaCut,
-  FaChartBar,
-  FaCalendarAlt,
-  FaUsers,
-  FaMobileAlt,
-  FaStar,
-  FaLock,
-  FaChartLine,
+  FaClock, FaStore, FaBell, FaCreditCard, FaCut, FaChartBar,
+  FaCalendarAlt, FaUsers, FaMobileAlt, FaStar, FaLock, FaChartLine,
 } from 'react-icons/fa'
 import SectionWrapper from '../SectionWrapper'
 import { useSite } from '../../context/SiteContext'
+import { useLang } from '../../context/LangContext'
 
 const ICON_MAP = {
-  FaClock,
-  FaStore,
-  FaBell,
-  FaCreditCard,
-  FaCut,
-  FaChartBar,
-  FaCalendarAlt,
-  FaUsers,
-  FaMobileAlt,
-  FaStar,
-  FaLock,
-  FaChartLine,
-  // Alias para compatibilidad si siteData tiene 'FaScissors' hardcodeado
+  FaClock, FaStore, FaBell, FaCreditCard, FaCut, FaChartBar,
+  FaCalendarAlt, FaUsers, FaMobileAlt, FaStar, FaLock, FaChartLine,
   FaScissors: FaCut,
 }
 
 export default function ServicesSection() {
   const { siteData } = useSite()
+  const { t } = useLang()
+  const s = t.services
 
   return (
     <SectionWrapper id="servicios" className="py-28 bg-black">
@@ -42,14 +24,14 @@ export default function ServicesSection() {
 
         <div className="text-center mb-20">
           <span className="text-gold text-xs tracking-[0.4em] uppercase font-body font-medium">
-            Lo que ofrecemos
+            {s.label}
           </span>
           <h2 className="font-display text-4xl md:text-5xl font-bold text-cream mt-3 mb-4">
-            Todo lo que tu barbería necesita
+            {s.title}
           </h2>
           <div className="section-divider" />
           <p className="text-cream/50 max-w-xl mx-auto leading-relaxed">
-            Una plataforma completa diseñada por expertos en el negocio de las barberías.
+            {s.subtitle}
           </p>
         </div>
 

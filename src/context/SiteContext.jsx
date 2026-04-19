@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect } from 'react'
+import React, { createContext, useContext, useState, useEffect, useRef } from 'react'
 import { doc, getDoc, setDoc } from 'firebase/firestore'
 import { db } from '../firebase'
 
@@ -21,6 +21,7 @@ const DEFAULT_SITE = {
   heroImage2:  "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1400&q=80",
   aboutImage:  "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=800&q=80",
   aboutText:   "Desde Buenos Aires para el mundo. King Barber's nació con la misión de digitalizar y elevar la experiencia de las barberías de alto nivel. Creemos que un buen corte es un arte, y que cada barbería merece la mejor tecnología para conectar con sus clientes.",
+  lang:        'it',
   stats: [
     { label: "Barberías registradas",  value: "1,200+" },
     { label: "Países",                 value: "48"     },
@@ -74,6 +75,9 @@ const DEFAULT_SITE = {
 export function SiteProvider({ children }) {
   const [siteData, setSiteData] = useState(DEFAULT_SITE)
   const [loading,  setLoading]  = useState(true)
+  // Use a ref to always hold the latest siteData — fixes stale closure in updateSiteData
+  const siteDataRef = useRef(siteData)
+  useEffect(() => { siteDataRef.current = siteData }, [siteData])
 
   useEffect(() => {
     const fetchSite = async () => {
@@ -81,7 +85,9 @@ export function SiteProvider({ children }) {
         const ref  = doc(db, 'siteConfig', 'main')
         const snap = await getDoc(ref)
         if (snap.exists()) {
-          setSiteData(prev => ({ ...prev, ...snap.data() }))
+          const data = snap.data()
+          setSiteData(prev => ({ ...prev, ...data }))
+          siteDataRef.current = { ...DEFAULT_SITE, ...data }
         } else {
           await setDoc(ref, DEFAULT_SITE)
         }
@@ -94,13 +100,17 @@ export function SiteProvider({ children }) {
     fetchSite()
   }, [])
 
+  // updateSiteData uses the ref to avoid stale closure
   const updateSiteData = async (updates) => {
-    setSiteData(prev => ({ ...prev, ...updates }))
+    const merged = { ...siteDataRef.current, ...updates }
+    setSiteData(merged)
+    siteDataRef.current = merged
     try {
       const ref = doc(db, 'siteConfig', 'main')
-      await setDoc(ref, { ...siteData, ...updates }, { merge: true })
+      await setDoc(ref, merged, { merge: true })
     } catch (e) {
       console.error('Error guardando en Firebase:', e)
+      throw e
     }
   }
 

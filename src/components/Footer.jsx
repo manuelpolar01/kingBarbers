@@ -1,17 +1,20 @@
 import React from 'react'
 import { FaInstagram, FaFacebook, FaTwitter, FaYoutube, FaTiktok, FaWhatsapp, FaMapMarkerAlt, FaPhone, FaEnvelope } from 'react-icons/fa'
 import { useSite } from '../context/SiteContext'
+import { useLang } from '../context/LangContext'
 
 export default function Footer() {
   const { siteData } = useSite()
+  const { t } = useLang()
+  const f = t.footer
   const year = new Date().getFullYear()
 
   const socials = [
-    { icon: FaInstagram, href: siteData.instagram, label:'Instagram' },
-    { icon: FaFacebook,  href: siteData.facebook,  label:'Facebook'  },
-    { icon: FaTwitter,   href: siteData.twitter,   label:'Twitter'   },
-    { icon: FaYoutube,   href: siteData.youtube,   label:'YouTube'   },
-    { icon: FaTiktok,    href: siteData.tiktok,    label:'TikTok'    },
+    { icon: FaInstagram, href: siteData.instagram, label: 'Instagram' },
+    { icon: FaFacebook,  href: siteData.facebook,  label: 'Facebook'  },
+    { icon: FaTwitter,   href: siteData.twitter,   label: 'Twitter'   },
+    { icon: FaYoutube,   href: siteData.youtube,   label: 'YouTube'   },
+    { icon: FaTiktok,    href: siteData.tiktok,    label: 'TikTok'    },
   ]
 
   return (
@@ -38,19 +41,20 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Links */}
+          {/* Platform links */}
           <div>
-            <h4 className="font-display text-sm font-semibold text-gold tracking-widest uppercase mb-6">Plataforma</h4>
-            {['Características','Planes & Precios','Integraciones','Actualizaciones','API Docs','Status'].map(l => (
+            <h4 className="font-display text-sm font-semibold text-gold tracking-widest uppercase mb-6">{f.platform}</h4>
+            {f.platformLinks.map(l => (
               <div key={l} className="mb-3">
                 <a href="#" className="text-cream/50 text-sm hover:text-gold transition-colors">{l}</a>
               </div>
             ))}
           </div>
 
+          {/* Company links */}
           <div>
-            <h4 className="font-display text-sm font-semibold text-gold tracking-widest uppercase mb-6">Empresa</h4>
-            {['Nosotros','Blog','Casos de éxito','Partners','Trabaja con nosotros','Legal & Privacidad'].map(l => (
+            <h4 className="font-display text-sm font-semibold text-gold tracking-widest uppercase mb-6">{f.company}</h4>
+            {f.companyLinks.map(l => (
               <div key={l} className="mb-3">
                 <a href="#" className="text-cream/50 text-sm hover:text-gold transition-colors">{l}</a>
               </div>
@@ -59,7 +63,7 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <h4 className="font-display text-sm font-semibold text-gold tracking-widest uppercase mb-6">Contacto</h4>
+            <h4 className="font-display text-sm font-semibold text-gold tracking-widest uppercase mb-6">{f.contact}</h4>
             <div className="space-y-4">
               <div className="flex items-start gap-3">
                 <FaMapMarkerAlt className="text-gold mt-1 shrink-0" size={13} />
@@ -84,11 +88,11 @@ export default function Footer() {
         {/* Bottom */}
         <div className="border-t border-gold/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-cream/30 text-xs tracking-widest">
-            © {year} {siteData.name}. All rights reserved. — Buenos Aires, Argentina
+            © {year} {siteData.name}. {f.rights} — Buenos Aires, Argentina
           </p>
           <div className="flex gap-6">
-            {['Términos','Privacidad','Cookies'].map(t => (
-              <a key={t} href="#" className="text-cream/30 text-xs hover:text-gold transition-colors">{t}</a>
+            {f.legal.map(item => (
+              <a key={item} href="#" className="text-cream/30 text-xs hover:text-gold transition-colors">{item}</a>
             ))}
           </div>
         </div>

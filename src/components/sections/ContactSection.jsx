@@ -7,6 +7,7 @@ import {
 } from 'react-icons/fa'
 import SectionWrapper from '../SectionWrapper'
 import { useSite } from '../../context/SiteContext'
+import { useLang } from '../../context/LangContext'
 import { EMAILJS_CONFIG } from '../../emailjs'
 
 const PHONE_PREFIXES = [
@@ -74,18 +75,8 @@ const PHONE_PREFIXES = [
   { code: '+971', flag: '🇦🇪', country: 'Emiratos Árabes'  },
 ]
 
-const INTEREST_OPTIONS = [
-  { value: 'starter',      label: 'Plan Starter — $29/mes'     },
-  { value: 'pro',          label: 'Plan Pro — $79/mes'         },
-  { value: 'enterprise',   label: 'Plan Enterprise — A medida' },
-  { value: 'independiente',label: 'Proyecto independiente'     },
-  { value: 'demo',         label: 'Solo quiero ver una demo'   },
-  { value: 'info',         label: 'Más información'            },
-  { value: 'otro',         label: 'Otro'                       },
-]
-
 // ─── Selector de prefijo compacto con búsqueda ──────────────────
-function PhonePrefix({ value, onChange }) {
+function PhonePrefix({ value, onChange, searchPlaceholder }) {
   const [open,   setOpen]   = useState(false)
   const [query,  setQuery]  = useState('')
   const wrapRef  = useRef(null)
@@ -100,7 +91,6 @@ function PhonePrefix({ value, onChange }) {
       )
     : PHONE_PREFIXES
 
-  // Cierra al hacer click fuera
   useEffect(() => {
     const handler = e => {
       if (wrapRef.current && !wrapRef.current.contains(e.target)) {
@@ -112,7 +102,6 @@ function PhonePrefix({ value, onChange }) {
     return () => document.removeEventListener('mousedown', handler)
   }, [])
 
-  // Foco en el input de búsqueda al abrir
   useEffect(() => {
     if (open) setTimeout(() => inputRef.current?.focus(), 50)
   }, [open])
@@ -125,7 +114,6 @@ function PhonePrefix({ value, onChange }) {
 
   return (
     <div ref={wrapRef} className="relative shrink-0">
-      {/* Botón trigger — compacto en móvil */}
       <button
         type="button"
         onClick={() => setOpen(p => !p)}
@@ -140,12 +128,9 @@ function PhonePrefix({ value, onChange }) {
         />
       </button>
 
-      {/* Dropdown */}
       {open && (
         <div className="absolute top-full left-0 z-50 mt-1 w-72 bg-[#1A1A1A] border border-[#2A2A2A] shadow-2xl"
           style={{ borderRadius: '2px' }}>
-
-          {/* Búsqueda */}
           <div className="flex items-center gap-2 px-3 py-2.5 border-b border-white/5">
             <FaSearch size={11} className="text-cream/30 shrink-0" />
             <input
@@ -153,7 +138,7 @@ function PhonePrefix({ value, onChange }) {
               type="text"
               value={query}
               onChange={e => setQuery(e.target.value)}
-              placeholder="Buscar país o código..."
+              placeholder={searchPlaceholder || 'Buscar país o código...'}
               className="flex-1 bg-transparent border-none outline-none text-sm text-cream placeholder-cream/30 p-0"
               style={{ background: 'transparent', border: 'none', boxShadow: 'none' }}
             />
@@ -163,8 +148,6 @@ function PhonePrefix({ value, onChange }) {
               </button>
             )}
           </div>
-
-          {/* Lista */}
           <div className="max-h-56 overflow-y-auto">
             {filtered.length === 0 ? (
               <div className="px-4 py-6 text-center text-cream/30 text-sm">
@@ -197,12 +180,15 @@ function PhonePrefix({ value, onChange }) {
 // ─── Componente principal ────────────────────────────────────────
 export default function ContactSection() {
   const { siteData } = useSite()
+  const { t } = useLang()
+  const c = t.contact
+
   const formRef = useRef(null)
   const [sending, setSending] = useState(false)
   const [form, setForm] = useState({
     from_name:  '',
     from_email: '',
-    prefix:     '+39',   // Italia por defecto
+    prefix:     '+39',
     phone_num:  '',
     barbershop: '',
     interest:   '',
@@ -218,12 +204,12 @@ export default function ContactSection() {
 
   const validate = () => {
     const e = {}
-    if (!form.from_name.trim())  e.from_name  = 'El nombre es requerido'
-    if (!form.from_email.trim()) e.from_email = 'El email es requerido'
-    else if (!form.from_email.includes('@')) e.from_email = 'Email inválido'
-    if (!form.phone_num.trim())  e.phone_num  = 'El teléfono es obligatorio'
-    if (!form.interest)          e.interest   = 'Selecciona una opción'
-    if (!form.message.trim())    e.message    = 'El mensaje es requerido'
+    if (!form.from_name.trim())  e.from_name  = c.errors.name
+    if (!form.from_email.trim()) e.from_email = c.errors.email
+    else if (!form.from_email.includes('@')) e.from_email = c.errors.emailInvalid
+    if (!form.phone_num.trim())  e.phone_num  = c.errors.phone
+    if (!form.interest)          e.interest   = c.errors.interest
+    if (!form.message.trim())    e.message    = c.errors.message
     setErrors(e)
     return Object.keys(e).length === 0
   }
@@ -233,7 +219,7 @@ export default function ContactSection() {
     if (!validate()) return
     setSending(true)
 
-    const interestLabel = INTEREST_OPTIONS.find(o => o.value === form.interest)?.label || form.interest
+    const interestLabel = c.interest.find(o => o.value === form.interest)?.label || form.interest
     const payload = {
       ...form,
       phone:    `${form.prefix} ${form.phone_num}`,
@@ -248,11 +234,11 @@ export default function ContactSection() {
         payload,
         EMAILJS_CONFIG.PUBLIC_KEY,
       )
-      toast.success('¡Consulta enviada! Te contactaremos pronto.')
-      setForm({ from_name:'', from_email:'', prefix:'+39', phone_num:'', barbershop:'', interest:'', message:'' })
+      toast.success(c.success)
+      setForm({ from_name: '', from_email: '', prefix: '+39', phone_num: '', barbershop: '', interest: '', message: '' })
     } catch (err) {
       console.error(err)
-      toast.error('Error al enviar. Intenta por WhatsApp.')
+      toast.error(c.error)
     } finally {
       setSending(false)
     }
@@ -263,14 +249,12 @@ export default function ContactSection() {
       <div className="max-w-7xl mx-auto px-6">
 
         <div className="text-center mb-16">
-          <span className="text-gold text-xs tracking-[0.4em] uppercase font-body font-medium">Contacto</span>
+          <span className="text-gold text-xs tracking-[0.4em] uppercase font-body font-medium">{c.label}</span>
           <h2 className="font-display text-4xl md:text-5xl font-bold text-cream mt-3 mb-4">
-            ¿Listo para crecer?
+            {c.title}
           </h2>
           <div className="section-divider" />
-          <p className="text-cream/50 max-w-lg mx-auto">
-            Cuéntanos sobre tu barbería y te mostraremos cómo King Barber's puede transformar tu negocio.
-          </p>
+          <p className="text-cream/50 max-w-lg mx-auto">{c.subtitle}</p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 max-w-6xl mx-auto">
@@ -278,7 +262,7 @@ export default function ContactSection() {
           {/* Info lateral */}
           <div className="lg:col-span-2 space-y-8">
             <div>
-              <h3 className="font-display text-2xl font-bold text-cream mb-6">Información de contacto</h3>
+              <h3 className="font-display text-2xl font-bold text-cream mb-6">{c.info}</h3>
               <div className="space-y-5">
                 {[
                   { icon: FaMapMarkerAlt, text: siteData.address },
@@ -299,29 +283,24 @@ export default function ContactSection() {
             </div>
 
             <div>
-              <h4 className="text-xs tracking-[0.3em] uppercase text-gold/60 mb-4">Redes sociales</h4>
+              <h4 className="text-xs tracking-[0.3em] uppercase text-gold/60 mb-4">{c.social}</h4>
               <div className="flex gap-4">
                 <a href={siteData.whatsapp ? `https://wa.me/${siteData.whatsapp}` : '#'}
                   target="_blank" rel="noopener noreferrer"
                   className="flex items-center gap-2 text-cream/50 hover:text-gold text-sm transition-colors">
-                  <FaWhatsapp size={16} /> WhatsApp
+                  <FaWhatsapp size={16} /> {c.whatsapp}
                 </a>
                 <a href={siteData.instagram} target="_blank" rel="noopener noreferrer"
                   className="flex items-center gap-2 text-cream/50 hover:text-gold text-sm transition-colors">
-                  <FaInstagram size={16} /> Instagram
+                  <FaInstagram size={16} /> {c.instagram}
                 </a>
               </div>
             </div>
 
             <div className="border border-gold/10 p-6 bg-black-card">
-              <h4 className="text-gold text-xs tracking-[0.3em] uppercase mb-4">Al contactarnos recibirás</h4>
+              <h4 className="text-gold text-xs tracking-[0.3em] uppercase mb-4">{c.benefits.title}</h4>
               <ul className="space-y-3">
-                {[
-                  'Demo personalizada de la plataforma',
-                  'Asesoría gratuita de 30 minutos',
-                  'Propuesta adaptada a tu negocio',
-                  'Respuesta en menos de 24 horas',
-                ].map((item, i) => (
+                {c.benefits.items.map((item, i) => (
                   <li key={i} className="flex items-center gap-3 text-cream/50 text-sm">
                     <span className="w-1.5 h-1.5 bg-gold rounded-full shrink-0" />
                     {item}
@@ -342,40 +321,41 @@ export default function ContactSection() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div>
                 <label className="block text-xs tracking-[0.2em] uppercase text-cream/50 mb-2">
-                  Nombre completo <span className="text-gold">*</span>
+                  {c.form.name} <span className="text-gold">*</span>
                 </label>
                 <input type="text" name="from_name" value={form.from_name}
-                  onChange={handleChange} placeholder="Marco Rossi"
+                  onChange={handleChange} placeholder={c.form.namePlaceholder}
                   className="w-full px-4 py-3 text-sm" />
                 {errors.from_name && <p className="text-red-400 text-xs mt-1">{errors.from_name}</p>}
               </div>
               <div>
                 <label className="block text-xs tracking-[0.2em] uppercase text-cream/50 mb-2">
-                  Email <span className="text-gold">*</span>
+                  {c.form.email} <span className="text-gold">*</span>
                 </label>
                 <input type="email" name="from_email" value={form.from_email}
-                  onChange={handleChange} placeholder="marco@barberia.it"
+                  onChange={handleChange} placeholder={c.form.emailPlaceholder}
                   className="w-full px-4 py-3 text-sm" />
                 {errors.from_email && <p className="text-red-400 text-xs mt-1">{errors.from_email}</p>}
               </div>
             </div>
 
-            {/* ── Teléfono con selector compacto ── */}
+            {/* Teléfono con selector */}
             <div>
               <label className="block text-xs tracking-[0.2em] uppercase text-cream/50 mb-2">
-                Teléfono <span className="text-gold">*</span>
+                {c.form.phone} <span className="text-gold">*</span>
               </label>
               <div className="flex gap-0">
                 <PhonePrefix
                   value={form.prefix}
                   onChange={v => setForm(p => ({ ...p, prefix: v }))}
+                  searchPlaceholder={c.form.phonePlaceholder}
                 />
                 <input
                   type="tel"
                   name="phone_num"
                   value={form.phone_num}
                   onChange={handleChange}
-                  placeholder="320 123 4567"
+                  placeholder={c.form.phonePlaceholder}
                   className="flex-1 px-4 py-3 text-sm"
                   style={{ borderRadius: '0 2px 2px 0', borderLeft: 'none' }}
                 />
@@ -386,20 +366,20 @@ export default function ContactSection() {
             {/* Barbería */}
             <div>
               <label className="block text-xs tracking-[0.2em] uppercase text-cream/50 mb-2">
-                Nombre de tu barbería
+                {c.form.barbershop}
               </label>
               <input type="text" name="barbershop" value={form.barbershop}
-                onChange={handleChange} placeholder="Barbiere dal 1990 (opcional)"
+                onChange={handleChange} placeholder={c.form.barbershopPlaceholder}
                 className="w-full px-4 py-3 text-sm" />
             </div>
 
-            {/* ── Selector de interés ── */}
+            {/* Selector de interés */}
             <div>
               <label className="block text-xs tracking-[0.2em] uppercase text-cream/50 mb-3">
-                ¿Qué estás buscando? <span className="text-gold">*</span>
+                {c.form.interest} <span className="text-gold">*</span>
               </label>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                {INTEREST_OPTIONS.map(opt => (
+                {c.interest.map(opt => (
                   <button
                     key={opt.value}
                     type="button"
@@ -423,10 +403,10 @@ export default function ContactSection() {
             {/* Mensaje */}
             <div>
               <label className="block text-xs tracking-[0.2em] uppercase text-cream/50 mb-2">
-                Mensaje <span className="text-gold">*</span>
+                {c.form.message} <span className="text-gold">*</span>
               </label>
               <textarea name="message" value={form.message} onChange={handleChange}
-                rows={4} placeholder="Cuéntanos sobre tu barbería y lo que necesitas..."
+                rows={4} placeholder={c.form.messagePlaceholder}
                 className="w-full px-4 py-3 text-sm resize-none" />
               {errors.message && <p className="text-red-400 text-xs mt-1">{errors.message}</p>}
             </div>
@@ -434,13 +414,11 @@ export default function ContactSection() {
             <button type="submit" disabled={sending}
               className="btn-gold w-full flex items-center justify-center gap-3 disabled:opacity-50 disabled:cursor-not-allowed">
               {sending
-                ? <><FaSpinner className="animate-spin" size={14} /> Enviando...</>
-                : 'Enviar consulta'}
+                ? <><FaSpinner className="animate-spin" size={14} /> {c.form.submitting}</>
+                : c.form.submit}
             </button>
 
-            <p className="text-cream/30 text-xs text-center">
-              Al enviar este formulario aceptás nuestra política de privacidad.
-            </p>
+            <p className="text-cream/30 text-xs text-center">{c.form.privacy}</p>
           </form>
         </div>
       </div>
